@@ -1,0 +1,3718 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bé Vui Học Hình Tròn – Hình Vuông | Trường Mầm non Giang Thành</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU & THIẾT LẬP GIAO DIỆN TƯƠI SÁNG CHO TRẺ 24 – 36 THÁNG TUỔI
+       ========================================================================== */
+    :root {
+      --circle-main: #EF4444;
+      --circle-dark: #B91C1C;
+      --square-main: #2563EB;
+      --square-dark: #1E40AF;
+      --mix-main: #FFD600;
+      --mix-dark: #CA8A04;
+
+      --gold-main: #FFD600;
+      --gold-dark: #CA8A04;
+      --text-dark: #1E293B;
+      --text-soft: #475569;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 56%, #ECFCCB 100%);
+      touch-action: manipulation;
+    }
+
+    /* ==========================================================================
+       2. HÌNH NỀN BẦU TRỜI, MÂY, CON DỐC XANH MÁT DỊU NHẸ
+       ========================================================================== */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.08);
+      animation: floatCloud 24s ease-in-out infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 50%;
+    }
+    .cloud-1 { width: 140px; height: 46px; top: 8%; left: 6%; }
+    .cloud-1::before { width: 64px; height: 64px; top: -28px; left: 22px; }
+    .cloud-1::after { width: 46px; height: 46px; top: -18px; right: 20px; }
+
+    .cloud-2 { width: 170px; height: 52px; top: 14%; right: 8%; animation-delay: -9s; }
+    .cloud-2::before { width: 76px; height: 76px; top: -34px; left: 26px; }
+    .cloud-2::after { width: 54px; height: 54px; top: -22px; right: 24px; }
+
+    .bg-hills {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 24vh;
+      min-height: 115px;
+    }
+
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(26px) translateY(-6px); }
+    }
+
+    /* ==========================================================================
+       3. KHUNG ỨNG DỤNG & THANH ĐIỀU KHIỂN TRÊN CÙNG
+       ========================================================================== */
+    #app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      gap: 10px;
+      min-height: 74px;
+      z-index: 20;
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      min-width: 58px;
+      height: 58px;
+      padding: 0 14px;
+      border-radius: 20px;
+      border: 3px solid #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #CBD5E1, 0 8px 16px rgba(15, 23, 42, 0.12);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ctrl-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #CBD5E1;
+    }
+    .ctrl-btn.is-off {
+      opacity: 0.55;
+      background: #E2E8F0;
+    }
+
+    .ctrl-btn.replay-btn {
+      background: linear-gradient(180deg, #FFE066 0%, #FFD600 100%);
+      color: #713F12;
+      box-shadow: 0 5px 0 #CA8A04, 0 8px 18px rgba(202, 138, 4, 0.28);
+      padding: 0 22px;
+      font-size: 1.08rem;
+    }
+    .ctrl-btn.replay-btn:active { box-shadow: 0 1px 0 #CA8A04; }
+
+    .ctrl-btn.teacher-corner-btn {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FDE047 100%);
+      color: #854D0E;
+      box-shadow: 0 5px 0 #CA8A04, 0 8px 16px rgba(202, 138, 4, 0.24);
+    }
+    .ctrl-btn.teacher-corner-btn:active { box-shadow: 0 1px 0 #CA8A04; }
+
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       4. CÁC MÀN HÌNH CHÍNH (SCREENS)
+       ========================================================================== */
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 18px 16px;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* --- Màn hình mở màn --- */
+    .welcome-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 6px solid #FFFFFF;
+      border-radius: 40px;
+      padding: 24px 28px 20px;
+      text-align: center;
+      max-width: 780px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(30, 136, 229, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-title {
+      font-size: clamp(1.85rem, 4.8vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.95);
+    }
+    .t-red { color: #E53935; }
+    .t-orange { color: #EA580C; }
+    .t-blue { color: #2563EB; }
+
+    .app-subtitle {
+      font-size: clamp(0.95rem, 2.1vw, 1.22rem);
+      font-weight: 800;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .mascots-stage {
+      width: 100%;
+      max-width: 490px;
+      height: 122px;
+      background: linear-gradient(180deg, #E0F2FE 0%, #DCFCE7 70%, #86EFAC 70%, #4ADE80 100%);
+      border: 4px solid #FFFFFF;
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: inset 0 -6px 12px rgba(22, 163, 74, 0.18), 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .mascot-circle-wrap {
+      position: absolute;
+      bottom: 22px;
+      left: 12%;
+      width: 74px;
+      height: 74px;
+      animation: mascotRoll 3.4s ease-in-out infinite;
+    }
+
+    .mascot-square-wrap {
+      position: absolute;
+      bottom: 22px;
+      right: 14%;
+      width: 74px;
+      height: 74px;
+      animation: mascotHop 2.2s ease-in-out infinite;
+    }
+
+    @keyframes mascotRoll {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(115px) rotate(360deg); }
+    }
+
+    @keyframes mascotHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+
+    .big-start-btn {
+      background: linear-gradient(180deg, #FF6B6B 0%, #E53935 100%);
+      color: #FFFFFF;
+      border: 5px solid #FFFFFF;
+      border-radius: 999px;
+      padding: 15px 44px;
+      font-family: inherit;
+      font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 9px 0 #B71C1C, 0 16px 28px rgba(229, 57, 53, 0.34);
+      transition: transform 0.15s ease;
+    }
+    .big-start-btn:hover { transform: translateY(-3px); }
+    .big-start-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #B71C1C; }
+
+    .teacher-footer {
+      margin-top: 16px;
+      width: 100%;
+      background: linear-gradient(90deg, #FEF3C7 0%, #FFFBEB 50%, #DBEAFE 100%);
+      color: #1E293B;
+      font-weight: 900;
+      font-size: clamp(0.9rem, 2vw, 1.12rem);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(30, 41, 59, 0.08);
+      text-align: center;
+    }
+
+    /* --- Trang chủ (03 Trò chơi lớn tách biệt) --- */
+    .home-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .home-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1080px;
+    }
+
+    .major-card {
+      position: relative;
+      border: 5px solid #FFFFFF;
+      border-radius: 34px;
+      padding: 22px 18px;
+      min-height: 258px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .major-card:hover { transform: translateY(-6px); }
+    .major-card:active { transform: translateY(5px); }
+
+    .major-card.circle-theme {
+      background: linear-gradient(145deg, #FF7043 0%, #E53935 100%);
+      color: #FFFFFF;
+      box-shadow: 0 11px 0 #B71C1C, 0 18px 28px rgba(229, 57, 53, 0.3);
+    }
+    .major-card.square-theme {
+      background: linear-gradient(145deg, #60A5FA 0%, #2563EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 11px 0 #1E40AF, 0 18px 28px rgba(37, 99, 235, 0.3);
+    }
+    .major-card.mix-theme {
+      background: linear-gradient(145deg, #FFF066 0%, #FFD600 100%);
+      color: #713F12;
+      box-shadow: 0 11px 0 #CA8A04, 0 18px 28px rgba(202, 138, 4, 0.3);
+    }
+    .major-card.mix-theme .major-text h2 {
+      text-shadow: none;
+    }
+
+    .major-icon-box {
+      width: 112px;
+      height: 112px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      box-shadow: inset 0 -4px 10px rgba(15, 23, 42, 0.08);
+    }
+    .major-icon-box svg { width: 100%; height: 100%; }
+
+    .major-text h2 {
+      font-size: clamp(1.12rem, 2.1vw, 1.44rem);
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+    }
+    .major-text p {
+      font-size: clamp(0.86rem, 1.5vw, 0.98rem);
+      font-weight: 800;
+      opacity: 0.96;
+    }
+
+    /* --- Màn hình Chọn Nhánh (03 Nhánh) --- */
+    .branch-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .branch-badge {
+      display: inline-block;
+      padding: 10px 28px;
+      border-radius: 999px;
+      font-size: clamp(1.15rem, 2.7vw, 1.7rem);
+      font-weight: 900;
+      border: 4px solid #FFFFFF;
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+      margin-bottom: 8px;
+    }
+    .branch-badge.circle { background: linear-gradient(135deg, #FF7043, #E53935); }
+    .branch-badge.square { background: linear-gradient(135deg, #60A5FA, #2563EB); }
+    .branch-badge.mix { background: linear-gradient(135deg, #FFF066, #FFD600); color: #713F12; }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    .branch-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 5px solid #FFFFFF;
+      border-radius: 34px;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 10px 0 #CBD5E1, 0 18px 30px rgba(15, 23, 42, 0.12);
+      transition: transform 0.16s ease;
+    }
+    .branch-card:hover { transform: translateY(-6px); }
+    .branch-card:active { transform: translateY(4px); }
+
+    .branch-emoji {
+      width: 108px;
+      height: 108px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: linear-gradient(145deg, #FFFBEB 0%, #E0F2FE 100%);
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 8px 18px rgba(30, 136, 229, 0.14);
+    }
+    .branch-emoji svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.14));
+    }
+
+    .branch-num {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .branch-card h3 {
+      font-size: clamp(1.14rem, 2.2vw, 1.45rem);
+      font-weight: 900;
+      color: var(--text-dark);
+    }
+    .branch-card p {
+      font-size: clamp(0.9rem, 1.65vw, 1.02rem);
+      font-weight: 700;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+    .branch-tag {
+      margin-top: auto;
+      background: #FEF3C7;
+      color: #92400E;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 14px;
+    }
+
+    /* ==========================================================================
+       5. MÀN HÌNH CHƠI GAME (GAMEPLAY)
+       ========================================================================== */
+    .game-screen {
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      max-width: 920px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid #FFFFFF;
+      border-radius: 24px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .q-counter {
+      font-size: clamp(0.98rem, 2.2vw, 1.22rem);
+      font-weight: 900;
+      color: #1E40AF;
+      white-space: nowrap;
+      background: #DBEAFE;
+      padding: 6px 14px;
+      border-radius: 14px;
+    }
+
+    .stars-track {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .star-dot {
+      width: clamp(20px, 3vw, 28px);
+      height: clamp(20px, 3vw, 28px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .star-dot.filled { transform: scale(1.18); }
+
+    .prompt-banner {
+      width: 100%;
+      max-width: 920px;
+      background: #FFFFFF;
+      border: 4px solid #93C5FD;
+      border-radius: 26px;
+      padding: 11px 20px;
+      text-align: center;
+      font-size: clamp(1.1rem, 2.6vw, 1.52rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+      cursor: pointer;
+    }
+
+    .game-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1020px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 0;
+    }
+
+    /* --- Nhánh 1: Bé tinh mắt (02 lựa chọn trái – phải đối chiếu) --- */
+    .tap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 4.5vw, 48px);
+      width: 100%;
+      max-width: 760px;
+      padding: 10px;
+      justify-content: center;
+    }
+
+    .item-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 6px solid #FFFFFF;
+      border-radius: 36px;
+      aspect-ratio: 1 / 1;
+      max-height: 43vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 2.8vw, 26px);
+      cursor: pointer;
+      box-shadow: 0 12px 0 #CBD5E1, 0 18px 30px rgba(15, 23, 42, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .item-card:hover { transform: translateY(-6px); }
+    .item-card:active { transform: scale(0.95); }
+    .item-card svg {
+      width: 88%;
+      height: 88%;
+      max-width: 225px;
+      max-height: 225px;
+      filter: drop-shadow(0 8px 10px rgba(15, 23, 42, 0.14));
+    }
+
+    /* Hiệu ứng đúng: Hình tròn xoay tít lăn tròn vui nhộn */
+    .item-card.correct-circle {
+      border-color: #FFD600;
+      box-shadow: 0 0 0 8px rgba(255, 214, 0, 0.5), 0 18px 36px rgba(255, 214, 0, 0.45);
+    }
+    .item-card.correct-circle svg {
+      animation: circleRollWin 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes circleRollWin {
+      0% { transform: translateX(-24px) rotate(0deg) scale(1.04); }
+      50% { transform: translateX(24px) rotate(360deg) scale(1.1); }
+      100% { transform: translateX(-24px) rotate(720deg) scale(1.04); }
+    }
+
+    /* Hiệu ứng đúng: Hình vuông sáng 4 cạnh góc & nhún nhảy vững chãi */
+    .item-card.correct-square {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.48), 0 18px 36px rgba(37, 99, 235, 0.42);
+      animation: squareSolidWin 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes squareSolidWin {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-10px) scale(1.06); }
+    }
+
+    .wrong-anim {
+      animation: gentleShake 0.45s ease;
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-9px); }
+      50% { transform: translateX(9px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    /* --- Nhánh 2: Bé khéo tay (Đường đua Hình tròn / Ô cửa Hình vuông / 2 Ngôi nhà phân loại) --- */
+    .drag-layout {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0 6px;
+    }
+
+    .targets-row {
+      flex: 1.15;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 4vw, 48px);
+      min-height: 0;
+    }
+
+    .ramp-zone {
+      position: relative;
+      width: min(560px, 92vw);
+      height: clamp(185px, 34vh, 255px);
+      background: linear-gradient(180deg, #E0F2FE 0%, #F0FDF4 100%);
+      border: 6px solid #FFFFFF;
+      border-radius: 34px;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.14);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ramp-zone.highlight {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 8px rgba(255, 214, 0, 0.65), 0 16px 32px rgba(37, 99, 235, 0.22);
+    }
+    .ramp-zone.glow-success {
+      box-shadow: 0 0 0 8px rgba(255, 214, 0, 0.8), 0 18px 36px rgba(255, 214, 0, 0.4);
+    }
+
+    .rolling-ball-on-ramp {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      left: 10%;
+      top: 10%;
+      z-index: 8;
+      pointer-events: none;
+      animation: rollDownSlope 1.45s cubic-bezier(0.32, 0.04, 0.68, 1) forwards;
+    }
+    @keyframes rollDownSlope {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(310px, 118px) rotate(720deg); }
+    }
+
+    .house-zone {
+      position: relative;
+      width: clamp(200px, 38vw, 310px);
+      height: clamp(180px, 33vh, 250px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 34px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .house-zone.highlight {
+      transform: scale(1.07);
+      filter: drop-shadow(0 0 22px rgba(255, 214, 0, 0.95));
+    }
+    .house-zone.glow-success {
+      filter: drop-shadow(0 0 24px rgba(255, 214, 0, 0.95));
+      animation: squareSolidWin 0.55s ease-in-out 2 alternate;
+    }
+
+    .house-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.14));
+    }
+
+    .placed-preview {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      top: 57%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      pointer-events: none;
+      animation: popInFit 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popInFit {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    .drag-items-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(24px, 6vw, 68px);
+      width: 100%;
+      padding-bottom: 6px;
+    }
+
+    .draggable-slot {
+      width: clamp(120px, 24vw, 175px);
+      height: clamp(120px, 24vw, 175px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .draggable-item {
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.97);
+      border: 5px solid #FFFFFF;
+      border-radius: 30px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      box-shadow: 0 10px 0 #CBD5E1, 0 14px 24px rgba(15, 23, 42, 0.14);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .draggable-item.dragging {
+      cursor: grabbing;
+      z-index: 999;
+      transition: none;
+      box-shadow: 0 22px 38px rgba(15, 23, 42, 0.26);
+      transform: scale(1.12);
+    }
+    .draggable-item.placed {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.4);
+    }
+    .draggable-item svg { width: 100%; height: 100%; pointer-events: none; }
+
+    /* --- Nhánh 3: Bé họa sĩ tài ba --- */
+    .paint-layout {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0 6px;
+    }
+
+    .paint-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 4vw, 38px);
+      width: 100%;
+      max-width: 720px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .paint-canvas-card {
+      background: #FFFFFF;
+      border: 6px solid #FFFFFF;
+      outline: 4px dashed #93C5FD;
+      border-radius: 34px;
+      aspect-ratio: 1 / 1;
+      max-height: 35vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 2.5vw, 22px);
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .paint-canvas-card:hover { transform: translateY(-4px); }
+    .paint-canvas-card:active { transform: scale(0.96); }
+    .paint-canvas-card svg { width: 92%; height: 92%; }
+    .paint-canvas-card.painted-win {
+      outline-color: #FFD600;
+      outline-style: solid;
+      box-shadow: 0 0 0 8px rgba(255, 214, 0, 0.5), 0 18px 34px rgba(255, 214, 0, 0.38);
+      animation: squareSolidWin 0.6s ease-in-out infinite alternate;
+    }
+
+    .scene-paint-box {
+      width: min(640px, 94vw);
+      height: clamp(210px, 38vh, 305px);
+      background: #FFFFFF;
+      border: 6px solid #FFFFFF;
+      outline: 4px dashed #93C5FD;
+      border-radius: 34px;
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.14);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scene-paint-box svg { width: 100%; height: 100%; }
+    .paint-part {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .paint-part:hover { filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.45)); }
+
+    .paint-pots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 3vw, 28px);
+      padding-bottom: 4px;
+    }
+
+    .paint-pot-btn {
+      width: clamp(74px, 16vw, 102px);
+      height: clamp(78px, 16vw, 104px);
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #FFFFFF;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #CBD5E1, 0 10px 18px rgba(15, 23, 42, 0.12);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s ease;
+    }
+    .paint-pot-btn.selected {
+      transform: translateY(-10px) scale(1.08);
+      border-color: #FFD600;
+      box-shadow: 0 0 0 5px rgba(255, 214, 0, 0.45), 0 14px 24px rgba(15, 23, 42, 0.16);
+    }
+
+    /* ==========================================================================
+       6. MÀN HÌNH HOÀN THÀNH & PHÁO HOA
+       ========================================================================== */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .complete-card {
+      position: relative;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      border: 6px solid #FFFFFF;
+      border-radius: 40px;
+      padding: 26px 24px;
+      text-align: center;
+      max-width: 620px;
+      width: 100%;
+      box-shadow: 0 22px 50px rgba(37, 99, 235, 0.22);
+    }
+    .trophy-wrap { font-size: 4.8rem; line-height: 1; margin-bottom: 10px; animation: mascotHop 1.6s ease-in-out infinite; }
+    .complete-title { font-size: clamp(1.7rem, 4.4vw, 2.6rem); font-weight: 900; color: #E53935; margin-bottom: 8px; }
+    .complete-sub { font-size: clamp(1.06rem, 2.4vw, 1.4rem); font-weight: 900; color: #2563EB; margin-bottom: 14px; }
+    .complete-stars { display: flex; justify-content: center; gap: 6px; margin-bottom: 22px; flex-wrap: wrap; }
+    .complete-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    .action-btn {
+      min-width: 175px;
+      padding: 15px 26px;
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease;
+    }
+    .action-btn:active { transform: translateY(4px); }
+    .action-btn.replay { background: linear-gradient(180deg, #FFE066, #FFD600); color: #713F12; box-shadow: 0 8px 0 #CA8A04; }
+    .action-btn.home { background: linear-gradient(180deg, #60A5FA, #2563EB); color: #FFFFFF; box-shadow: 0 8px 0 #1E40AF; }
+
+    .floating-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 2.2rem;
+      animation: flyStar 1s ease-out forwards;
+    }
+    @keyframes flyStar {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(180deg); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       7. HỘP THOẠI GÓC CỦA CÔ (MỤC TIÊU, SỐ LƯỢT, ĐÁNH GIÁ & KIỂM TRA ÂM THANH)
+       ========================================================================== */
+    .teacher-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .teacher-modal {
+      width: min(690px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 5px solid #BAE6FD;
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      text-align: left;
+    }
+
+    .teacher-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 3px solid #E0F2FE;
+    }
+
+    .teacher-modal-title { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 900; color: #B45309; }
+    .teacher-close-btn {
+      width: 44px; height: 44px; border-radius: 14px; border: 3px solid #FFFFFF;
+      background: #FEE2E2; color: #B91C1C; font-size: 1.2rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 4px 0 #FCA5A5;
+    }
+
+    .teacher-section {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 22px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .teacher-section.goal-box {
+      background: linear-gradient(135deg, #FFFBEB 0%, #EFF6FF 100%);
+      border-color: #BAE6FD;
+    }
+    .teacher-section-title { font-size: 1.04rem; font-weight: 900; color: #1E40AF; margin-bottom: 8px; }
+    .goal-text { font-size: 0.93rem; font-weight: 700; color: var(--text-dark); line-height: 1.5; }
+    .goal-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .goal-pill { padding: 5px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 900; color: #FFFFFF; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .stat-card { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 16px; padding: 10px 8px; text-align: center; }
+    .stat-num { font-size: 1.5rem; font-weight: 900; color: #2563EB; line-height: 1.1; }
+    .stat-num.red { color: #E53935; }
+    .stat-num.gold { color: #CA8A04; }
+    .stat-label { font-size: 0.8rem; font-weight: 800; color: var(--text-soft); margin-top: 4px; }
+
+    .shape-stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .shape-stat-chip { border-radius: 14px; padding: 8px 6px; text-align: center; font-size: 0.82rem; font-weight: 900; color: #FFFFFF; }
+
+    .eval-summary { background: #FFFFFF; border: 2px solid #FDE68A; border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .eval-level { font-size: 1.02rem; font-weight: 900; color: #B45309; margin-bottom: 4px; }
+    .eval-desc { font-size: 0.88rem; font-weight: 700; color: var(--text-soft); line-height: 1.4; }
+
+    .teacher-rate-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
+    .rate-btn {
+      flex: 1; min-width: 115px; border: 2px solid #CBD5E1; background: #FFFFFF;
+      border-radius: 14px; padding: 8px 10px; font-family: inherit; font-size: 0.84rem;
+      font-weight: 900; color: var(--text-dark); cursor: pointer;
+    }
+    .rate-btn.active { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+
+    .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
+    .history-item {
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 7px 10px; font-size: 0.83rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    .reset-stats-btn {
+      border: 2px solid #FECACA; background: #FEF2F2; color: #B91C1C;
+      border-radius: 12px; padding: 6px 12px; font-family: inherit;
+      font-size: 0.82rem; font-weight: 900; cursor: pointer;
+    }
+
+    .audio-details { background: #F8FAFC; border: 2px dashed #CBD5E1; border-radius: 18px; padding: 10px 14px; }
+    .audio-details summary { font-size: 0.9rem; font-weight: 900; color: var(--text-soft); cursor: pointer; list-style: none; }
+    .audio-details[open] summary { margin-bottom: 10px; color: #1E40AF; }
+
+    .voice-status-badge {
+      font-size: 0.82rem; font-weight: 800; color: #1E40AF; background: #EFF6FF;
+      border-radius: 12px; padding: 7px 10px; margin-bottom: 8px; line-height: 1.38;
+    }
+    .voice-option {
+      width: 100%; text-align: left; background: #FFFFFF; border: 2px solid #E2E8F0;
+      border-radius: 14px; padding: 9px 11px; margin-bottom: 6px; font-family: inherit;
+      font-size: 0.88rem; font-weight: 800; color: var(--text-dark); cursor: pointer;
+    }
+    .voice-option.active { background: #DBEAFE; border-color: #2563EB; color: #1E40AF; }
+
+    .voice-rec-section { margin-top: 10px; padding-top: 10px; border-top: 2px dashed #CBD5E1; }
+    .voice-rec-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #FFFBEB; border-radius: 12px; padding: 7px 9px; margin-bottom: 6px;
+      font-size: 0.83rem; font-weight: 800;
+    }
+    .rec-mini-btn {
+      border: none; border-radius: 10px; padding: 5px 9px; font-family: inherit;
+      font-size: 0.78rem; font-weight: 900; cursor: pointer; background: #E53935;
+      color: #FFFFFF; white-space: nowrap;
+    }
+    .rec-mini-btn.recording { background: #1E293B; }
+    .rec-mini-btn.play { background: #1E88E5; }
+    .rec-mini-btn.del { background: #94A3B8; }
+
+    /* ==========================================================================
+       8. RESPONSIVE CHO ĐIỆN THOẠI & TABLET
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .topbar { padding: 8px 10px; min-height: 64px; }
+      .ctrl-btn { min-width: 48px; height: 48px; padding: 0 10px; border-radius: 16px; font-size: 0.88rem; }
+      .ctrl-btn .btn-label { display: none; }
+      .ctrl-btn.replay-btn .btn-label { display: inline; }
+
+      .home-grid-3 { grid-template-columns: 1fr; gap: 12px; }
+      .major-card { min-height: 98px; flex-direction: row; text-align: left; padding: 14px 16px; border-radius: 26px; }
+      .major-icon-box { width: 72px; height: 72px; border-radius: 20px; flex-shrink: 0; }
+
+      .branch-grid { grid-template-columns: 1fr; gap: 12px; }
+      .branch-card { flex-direction: row; text-align: left; padding: 14px 16px; border-radius: 24px; }
+      .branch-emoji { width: 72px; height: 72px; flex-shrink: 0; }
+      .branch-tag { display: none; }
+
+      .tap-grid { gap: 12px; }
+      .item-card { border-radius: 26px; border-width: 4px; }
+      .prompt-banner { padding: 9px 12px; border-radius: 18px; }
+      .house-zone { width: 158px; height: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HÌNH NỀN BẦU TRỜI & CON DỐC XANH MÁT DỊU NHẸ -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <svg class="bg-hills" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0,120 C340,25 680,190 1040,105 C1220,60 1350,90 1440,80 L1440,220 L0,220 Z" fill="#BBF7D0" opacity="0.88"/>
+      <path d="M0,160 C380,95 760,210 1160,128 C1300,100 1390,125 1440,145 L1440,220 L0,220 Z" fill="#86EFAC" opacity="0.85"/>
+    </svg>
+  </div>
+
+  <!-- CANVAS PHÁO HOA KHI HOÀN THÀNH -->
+  <canvas id="fireworksCanvas" class="hidden"></canvas>
+
+  <!-- TRÌNH PHÁT GIỌNG NỮ TIẾNG VIỆT (KHÓA 100% TIẾNG VIỆT, HỖ TRỢ IOS/ANDROID/LAPTOP) -->
+  <audio id="ttsPlayer" referrerpolicy="no-referrer" preload="auto" playsinline webkit-playsinline class="hidden"></audio>
+
+  <div id="app">
+    <!-- THANH ĐIỀU KHIỂN TRÊN CÙNG -->
+    <header class="topbar">
+      <div class="topbar-group">
+        <button id="btnHome" class="ctrl-btn hidden" title="Về trang chủ" aria-label="Về trang chủ">
+          <span>🏠</span><span class="btn-label">Trang chủ</span>
+        </button>
+        <button id="btnBack" class="ctrl-btn hidden" title="Quay lại" aria-label="Quay lại">
+          <span>⬅️</span><span class="btn-label">Quay lại</span>
+        </button>
+      </div>
+
+      <div class="topbar-group">
+        <button id="btnReplay" class="ctrl-btn replay-btn hidden" title="Nghe lại câu hỏi" aria-label="Nghe lại câu hỏi">
+          <span>🔊</span><span class="btn-label">Nghe lại</span>
+        </button>
+      </div>
+
+      <div class="topbar-group">
+        <button id="btnTeacherCorner" class="ctrl-btn teacher-corner-btn" title="Góc của cô - Mục tiêu & Đánh giá" aria-label="Góc của cô">
+          <span>👩‍🏫</span><span class="btn-label">Góc của cô</span>
+        </button>
+        <button id="btnVoiceToggle" class="ctrl-btn" title="Bật/Tắt giọng đọc và hiệu ứng" aria-label="Bật tắt âm thanh">
+          <span id="voiceIcon">🗣️</span><span class="btn-label">Âm thanh</span>
+        </button>
+        <button id="btnMusicToggle" class="ctrl-btn" title="Bật/Tắt nhạc nền" aria-label="Bật tắt nhạc nền">
+          <span id="musicIcon">🎵</span><span class="btn-label">Nhạc nền</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. MÀN HÌNH MỞ MÀN -->
+    <section id="screenWelcome" class="screen">
+      <div class="welcome-card">
+        <h1 class="app-title">
+          <span class="t-red">BÉ VUI HỌC</span><br/>
+          <span class="t-orange">HÌNH TRÒN</span> – <span class="t-blue">HÌNH VUÔNG</span>
+        </h1>
+        <p class="app-subtitle">Nhận biết Hình tròn – Nhận biết Hình vuông – Ôn tập phân biệt 2 hình</p>
+
+        <div class="mascots-stage">
+          <div class="mascot-circle-wrap" id="welcomeMascotCircle"></div>
+          <div class="mascot-square-wrap" id="welcomeMascotSquare"></div>
+        </div>
+
+        <button id="btnStartApp" class="big-start-btn">
+          <span>▶️</span> BẮT ĐẦU CHƠI
+        </button>
+
+        <div class="teacher-footer">
+          👩‍🏫 Giáo viên thực hiện: Lê Chinh Nhân – Trường Mầm non Giang Thành
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MÀN HÌNH TRANG CHỦ (03 TRÒ CHƠI LỚN TÁCH BIỆT) -->
+    <section id="screenHome" class="screen hidden">
+      <div class="home-header">
+        <h1 class="app-title" style="font-size: clamp(1.65rem, 3.8vw, 2.55rem); margin-bottom: 4px;">
+          <span class="t-red">BÉ VUI HỌC</span> <span class="t-orange">HÌNH TRÒN</span> – <span class="t-blue">HÌNH VUÔNG</span>
+        </h1>
+        <div style="font-weight: 800; color: var(--text-soft); font-size: clamp(0.92rem, 1.9vw, 1.12rem);">
+          03 Trò chơi lớn • 09 Nhánh • 90 Câu hỏi
+        </div>
+      </div>
+
+      <div class="home-grid-3">
+        <button class="major-card circle-theme" data-major="circle">
+          <div class="major-icon-box" id="homeIconCircle"></div>
+          <div class="major-text">
+            <h2>1. TRÒ CHƠI HÌNH TRÒN</h2>
+            <p>Nhận biết Hình tròn (lăn được) • 30 câu</p>
+          </div>
+        </button>
+
+        <button class="major-card square-theme" data-major="square">
+          <div class="major-icon-box" id="homeIconSquare"></div>
+          <div class="major-text">
+            <h2>2. TRÒ CHƠI HÌNH VUÔNG</h2>
+            <p>Nhận biết Hình vuông (4 cạnh góc) • 30 câu</p>
+          </div>
+        </button>
+
+        <button class="major-card mix-theme" data-major="mix">
+          <div class="major-icon-box" id="homeIconMix"></div>
+          <div class="major-text">
+            <h2>3. ÔN TẬP TRÒN – VUÔNG</h2>
+            <p>Phân biệt Hình tròn &amp; Hình vuông • 30 câu</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="teacher-footer" style="max-width: 1080px;">
+        👩‍🏫 Giáo viên thực hiện: Lê Chinh Nhân – Trường Mầm non Giang Thành
+      </div>
+    </section>
+
+    <!-- 3. MÀN HÌNH CHỌN NHÁNH (03 NHÁNH ĐỘC LẬP) -->
+    <section id="screenBranches" class="screen hidden">
+      <div class="branch-header">
+        <div id="branchMajorBadge" class="branch-badge circle">TRÒ CHƠI HÌNH TRÒN</div>
+        <div style="font-weight: 800; color: var(--text-soft); font-size: 1.04rem;">
+          Bé hãy chọn một nhánh trò chơi bên dưới nha!
+        </div>
+      </div>
+
+      <div class="branch-grid">
+        <button class="branch-card" data-branch="1">
+          <div class="branch-emoji" id="branchIcon1"></div>
+          <div>
+            <div class="branch-num">NHÁNH 1</div>
+            <h3 id="branchTitle1">BÉ TINH MẮT</h3>
+            <p id="branchDesc1">Chạm chọn đúng Hình tròn đặt cạnh Hình vuông</p>
+          </div>
+          <div class="branch-tag">⭐ 10 câu hỏi</div>
+        </button>
+
+        <button class="branch-card" data-branch="2">
+          <div class="branch-emoji" id="branchIcon2"></div>
+          <div>
+            <div class="branch-num">NHÁNH 2</div>
+            <h3 id="branchTitle2">BÉ KHÉO TAY</h3>
+            <p id="branchDesc2">Kéo bạn Hình tròn lên đường đua để lăn xuống dốc</p>
+          </div>
+          <div class="branch-tag">⭐ 10 câu hỏi</div>
+        </button>
+
+        <button class="branch-card" data-branch="3">
+          <div class="branch-emoji" id="branchIcon3"></div>
+          <div>
+            <div class="branch-num">NHÁNH 3</div>
+            <h3 id="branchTitle3">BÉ HỌA SĨ TÀI BA</h3>
+            <p id="branchDesc3">Chọn màu rực rỡ và chạm tô màu cho Hình tròn</p>
+          </div>
+          <div class="branch-tag">⭐ 10 câu hỏi</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. MÀN HÌNH CHƠI GAME -->
+    <section id="screenGame" class="screen game-screen hidden">
+      <div class="progress-bar-wrap">
+        <div id="qCounter" class="q-counter">Câu 1/10</div>
+        <div id="starsTrack" class="stars-track" aria-label="Tiến trình 10 câu hỏi"></div>
+      </div>
+
+      <div id="promptBanner" class="prompt-banner" title="Chạm để nghe lại yêu cầu">
+        Các con hãy tìm và chạm vào HÌNH TRÒN nha!
+      </div>
+
+      <div id="gameStage" class="game-stage"></div>
+    </section>
+
+    <!-- 5. MÀN HÌNH HOÀN THÀNH 10/10 -->
+    <section id="screenComplete" class="screen hidden">
+      <div class="complete-card">
+        <div class="trophy-wrap">🏆</div>
+        <h2 class="complete-title">HOAN HÔ! BÉ GIỎI QUÁ!</h2>
+        <p id="completeSub" class="complete-sub">Bé đã hoàn thành 10/10 câu hỏi!</p>
+        <div id="completeStars" class="complete-stars"></div>
+        <div class="complete-actions">
+          <button id="btnPlayAgain" class="action-btn replay">🔄 Chơi lại</button>
+          <button id="btnGoHome" class="action-btn home">🏠 Về trang chủ</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HỘP THOẠI GÓC CỦA CÔ -->
+  <div id="teacherModalOverlay" class="teacher-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+    <div class="teacher-modal">
+      <div class="teacher-modal-head">
+        <div id="teacherModalTitle" class="teacher-modal-title">👩‍🏫 GÓC CỦA CÔ</div>
+        <button id="btnCloseTeacherModal" class="teacher-close-btn" aria-label="Đóng">✕</button>
+      </div>
+
+      <!-- 1. Mục tiêu sư phạm -->
+      <div class="teacher-section goal-box">
+        <div class="teacher-section-title">🎯 Chia sẻ mục tiêu bài học</div>
+        <p class="goal-text">
+          Ứng dụng <b>“Bé vui học Hình tròn – Hình vuông”</b> giúp trẻ Nhà trẻ (<b>24 – 36 tháng tuổi</b>) nhận biết, gọi tên và phân biệt chính xác <b>Hình tròn</b> (đường bao cong khép kín, lăn được) và <b>Hình vuông</b> (có 4 cạnh bằng nhau, 4 góc nhọn, không lăn được) thông qua 03 nhánh trực quan: <b>Bé tinh mắt – Bé khéo tay – Bé họa sĩ tài ba</b>.
+        </p>
+        <div class="goal-pills">
+          <span class="goal-pill" style="background:#EF4444;">⭕ Hình tròn (lăn được)</span>
+          <span class="goal-pill" style="background:#2563EB;">🟦 Hình vuông (4 cạnh góc)</span>
+          <span class="goal-pill" style="background:#FFD600;color:#713F12;">🌟 Ôn tập phân biệt</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.84rem;font-weight:800;color:#475569;">
+          👩‍🏫 Giáo viên thực hiện: <b>Lê Chinh Nhân</b> – Trường Mầm non Giang Thành, xã Giang Thành, tỉnh An Giang.
+        </div>
+      </div>
+
+      <!-- 2. Thống kê số lượt trẻ vào làm -->
+      <div class="teacher-section">
+        <div class="teacher-section-title">📊 Số lượt trẻ vào làm</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div id="statTotalVisits" class="stat-num">0</div>
+            <div class="stat-label">Lượt vào làm</div>
+          </div>
+          <div class="stat-card">
+            <div id="statCompleted" class="stat-num gold">0</div>
+            <div class="stat-label">Lượt hoàn thành</div>
+          </div>
+          <div class="stat-card">
+            <div id="statCorrect" class="stat-num red">0</div>
+            <div class="stat-label">Câu trả lời đúng</div>
+          </div>
+        </div>
+        <div class="shape-stat-row">
+          <div class="shape-stat-chip" style="background:#EF4444;">Hình tròn<br/><span id="statMajorCircle">0</span> lượt</div>
+          <div class="shape-stat-chip" style="background:#2563EB;">Hình vuông<br/><span id="statMajorSquare">0</span> lượt</div>
+          <div class="shape-stat-chip" style="background:#FFD600;color:#713F12;">Ôn tập 2 hình<br/><span id="statMajorMix">0</span> lượt</div>
+        </div>
+      </div>
+
+      <!-- 3. Đánh giá mức độ nhận biết -->
+      <div class="teacher-section">
+        <div class="teacher-section-title">🌟 Đánh giá mức độ nhận biết của bé</div>
+        <div class="eval-summary">
+          <div id="evalLevelTitle" class="eval-level">🌱 Bé chưa bắt đầu lượt chơi nào</div>
+          <div id="evalLevelDesc" class="eval-desc">Hãy cho bé trải nghiệm các nhánh trò chơi để hệ thống tự động thống kê và gợi ý đánh giá nhé!</div>
+        </div>
+
+        <div style="font-size:0.86rem;font-weight:900;color:#334155;">📝 Ghi nhận đánh giá của cô / phụ huynh:</div>
+        <div class="teacher-rate-row">
+          <button class="rate-btn" data-rate="need_help">⭐ Cần rèn thêm</button>
+          <button class="rate-btn" data-rate="good">⭐⭐ Đạt yêu cầu</button>
+          <button class="rate-btn" data-rate="excellent">⭐⭐⭐ Rất giỏi</button>
+        </div>
+
+        <div style="font-size:0.86rem;font-weight:900;color:#334155;margin-bottom:6px;">🕒 Lượt hoàn thành gần đây:</div>
+        <div id="historyList" class="history-list">
+          <div style="font-size:0.83rem;color:#64748B;font-weight:700;">Chưa có lượt hoàn thành nào.</div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+          <button id="btnResetStats" class="reset-stats-btn">🔄 Đặt lại số lượt</button>
+        </div>
+      </div>
+
+      <!-- 4. Kiểm tra âm thanh & Thu âm giọng cô giáo miền Nam -->
+      <details class="audio-details">
+        <summary>🔊 Kiểm tra âm thanh &amp; Giọng nữ Tiếng Việt miền Nam (mở khi cần)</summary>
+        <div id="voiceStatusBadge" class="voice-status-badge">
+          ✅ Đang phát: Giọng nữ Tiếng Việt (đã khóa 100% Tiếng Việt).
+        </div>
+        <div id="voiceDiagBox" class="voice-status-badge" style="background:#FFFFFF;color:#334155;border:1px solid #E2E8F0;font-size:0.78rem;">
+          🔍 Đang kiểm tra hệ thống âm thanh trên thiết bị...
+        </div>
+        <div id="voiceAlertBox" class="voice-status-badge hidden" style="background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;"></div>
+
+        <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <button id="btnTestVoice" class="voice-option" style="flex:1;margin-bottom:0;background:#FEF3C7;border-color:#F59E0B;color:#92400E;text-align:center;">
+            🔊 Nghe thử giọng đọc
+          </button>
+          <button id="btnTestSfx" class="voice-option" style="flex:1;margin-bottom:0;background:#E0F2FE;border-color:#38BDF8;color:#0369A1;text-align:center;">
+            🎵 Nghe thử hiệu ứng
+          </button>
+        </div>
+
+        <div id="voiceList"></div>
+
+        <div class="voice-rec-section">
+          <div style="font-size:0.88rem;font-weight:900;color:#92400E;margin-bottom:6px;">
+            🎤 Tự thu âm giọng cô giáo miền Nam (tự lưu &amp; tải file lên GitHub)
+          </div>
+          <div id="voiceRecList"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       MODULE 1: DỮ LIỆU HÌNH HỌC & ĐỒ VẬT (3 MÀU: ĐỎ – VÀNG – XANH NƯỚC BIỂN)
+       ========================================================================== */
+    const SHAPE_COLORS = [
+      { key: 'red', label: 'Đỏ', main: '#EF4444', light: '#FCA5A5', dark: '#B91C1C', soft: '#FEF2F2', textOnMain: '#FFFFFF' },
+      { key: 'yellow', label: 'Vàng', main: '#FACC15', light: '#FEF08A', dark: '#CA8A04', soft: '#FEFCE8', textOnMain: '#713F12' },
+      { key: 'blue', label: 'Xanh', main: '#2563EB', light: '#93C5FD', dark: '#1E40AF', soft: '#EFF6FF', textOnMain: '#FFFFFF' }
+    ];
+
+    const PAINT_PALETTE = SHAPE_COLORS;
+
+    const CIRCLE_OBJECTS = [
+      { id: 'ball', label: 'quả bóng tròn' },
+      { id: 'wheel', label: 'bánh xe tròn' },
+      { id: 'plate', label: 'cái đĩa tròn' },
+      { id: 'clock_round', label: 'đồng hồ tròn' },
+      { id: 'sun', label: 'ông mặt trời tròn' },
+      { id: 'orange', label: 'quả cam tròn' },
+      { id: 'lifebuoy', label: 'chiếc phao tròn' },
+      { id: 'drum', label: 'cái trống tròn' },
+      { id: 'coin', label: 'đồng xu tròn' },
+      { id: 'pizza', label: 'bánh pizza tròn' }
+    ];
+
+    const SQUARE_OBJECTS = [
+      { id: 'gift', label: 'hộp quà vuông' },
+      { id: 'handkerchief', label: 'chiếc khăn tay vuông' },
+      { id: 'frame', label: 'khung ảnh vuông' },
+      { id: 'window_sq', label: 'ô cửa sổ vuông' },
+      { id: 'tile', label: 'viên gạch vuông' },
+      { id: 'pillow', label: 'chiếc gối vuông' },
+      { id: 'clock_sq', label: 'đồng hồ vuông' },
+      { id: 'wood_block', label: 'khối gỗ vuông' },
+      { id: 'banh_chung', label: 'bánh chưng vuông' },
+      { id: 'chessboard', label: 'bàn cờ vuông' }
+    ];
+
+    const MIX_PAINT_SCENES = [
+      { scene: 'house', target: 'circle', partName: 'ông mặt trời HÌNH TRÒN' },
+      { scene: 'house', target: 'square', partName: 'ô cửa sổ HÌNH VUÔNG' },
+      { scene: 'truck', target: 'circle', partName: 'bánh xe HÌNH TRÒN' },
+      { scene: 'truck', target: 'square', partName: 'thùng xe HÌNH VUÔNG' },
+      { scene: 'robot', target: 'circle', partName: 'cái đầu HÌNH TRÒN' },
+      { scene: 'robot', target: 'square', partName: 'thân người máy HÌNH VUÔNG' },
+      { scene: 'train', target: 'circle', partName: 'bánh tàu HÌNH TRÒN' },
+      { scene: 'train', target: 'square', partName: 'toa tàu HÌNH VUÔNG' },
+      { scene: 'garden', target: 'circle', partName: 'quả bóng HÌNH TRÒN' },
+      { scene: 'garden', target: 'square', partName: 'khung ảnh HÌNH VUÔNG' }
+    ];
+
+    /* ==========================================================================
+       MODULE 2: VẼ SVG 3D CHUẨN XÁC HÌNH HỌC (TRÒN ĐỀU – VUÔNG 4 GÓC RÕ NÉT)
+       ========================================================================== */
+    let svgUid = 0;
+
+    function renderMascotCircle(color = SHAPE_COLORS[0]) {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="mc_${++svgUid}" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="${color.light}"/>
+              <stop offset="60%" stop-color="${color.main}"/>
+              <stop offset="100%" stop-color="${color.dark}"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="50" fill="url(#mc_${svgUid})" stroke="#1E293B" stroke-width="5"/>
+          <ellipse cx="42" cy="36" rx="12" ry="7" transform="rotate(-25 42 36)" fill="#FFFFFF" opacity="0.45"/>
+          <circle cx="44" cy="54" r="6" fill="#1E293B"/><circle cx="42" cy="52" r="2" fill="#FFFFFF"/>
+          <circle cx="76" cy="54" r="6" fill="#1E293B"/><circle cx="74" cy="52" r="2" fill="#FFFFFF"/>
+          <ellipse cx="34" cy="66" rx="6" ry="3.5" fill="#FCA5A5" opacity="0.75"/>
+          <ellipse cx="86" cy="66" rx="6" ry="3.5" fill="#FCA5A5" opacity="0.75"/>
+          <path d="M46 72 Q60 85 74 72" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function renderMascotSquare(color = SHAPE_COLORS[2]) {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ms_${++svgUid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${color.light}"/>
+              <stop offset="50%" stop-color="${color.main}"/>
+              <stop offset="100%" stop-color="${color.dark}"/>
+            </linearGradient>
+          </defs>
+          <rect x="14" y="14" width="92" height="92" rx="0" fill="url(#ms_${svgUid})" stroke="#1E293B" stroke-width="5" stroke-linejoin="miter"/>
+          <rect x="22" y="22" width="32" height="10" fill="#FFFFFF" opacity="0.35"/>
+          <circle cx="44" cy="54" r="6" fill="#1E293B"/><circle cx="42" cy="52" r="2" fill="#FFFFFF"/>
+          <circle cx="76" cy="54" r="6" fill="#1E293B"/><circle cx="74" cy="52" r="2" fill="#FFFFFF"/>
+          <ellipse cx="34" cy="66" rx="6" ry="3.5" fill="#F9A8D4" opacity="0.7"/>
+          <ellipse cx="86" cy="66" rx="6" ry="3.5" fill="#F9A8D4" opacity="0.7"/>
+          <path d="M46 73 Q60 85 74 73" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function renderBasicShapeSVG(shapeType, colorObj, uncolored = false) {
+      svgUid++;
+      const gid = `bs_${shapeType}_${svgUid}`;
+      const c = colorObj || SHAPE_COLORS[0];
+      const fill = uncolored ? '#FFFFFF' : `url(#${gid})`;
+      const stroke = '#1E293B';
+      const sw = uncolored ? 6.5 : 5;
+
+      const defs = `
+        <defs>
+          <radialGradient id="${gid}" cx="34%" cy="28%" r="74%">
+            <stop offset="0%" stop-color="${c.light}"/>
+            <stop offset="56%" stop-color="${c.main}"/>
+            <stop offset="100%" stop-color="${c.dark}"/>
+          </radialGradient>
+        </defs>
+      `;
+
+      let inner = '';
+      if (shapeType === 'circle') {
+        inner = `
+          <circle cx="100" cy="100" r="74" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+          ${!uncolored ? `<ellipse cx="70" cy="64" rx="18" ry="10" transform="rotate(-25 70 64)" fill="#FFFFFF" opacity="0.42"/>` : ''}
+        `;
+      } else {
+        inner = `
+          <rect x="26" y="26" width="148" height="148" rx="0" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+          ${!uncolored ? `<rect x="38" y="38" width="52" height="14" fill="#FFFFFF" opacity="0.38"/>` : ''}
+        `;
+      }
+
+      return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${defs}${inner}</svg>`;
+    }
+
+    function renderObjectSVG(itemId, colorObj, uncolored = false, monochrome = false) {
+      svgUid++;
+      const gid = `ob_${itemId}_${svgUid}`;
+      const c = colorObj || SHAPE_COLORS[0];
+      const fillMain = uncolored ? '#FFFFFF' : `url(#${gid})`;
+      const fillLight = uncolored ? '#FFFFFF' : c.light;
+      const fillDark = uncolored ? '#FFFFFF' : c.dark;
+      const fillSoft = uncolored ? '#FFFFFF' : c.soft;
+      const stroke = '#1E293B';
+      const sw = uncolored ? 6 : 4.5;
+
+      const defs = `
+        <defs>
+          <radialGradient id="${gid}" cx="34%" cy="28%" r="74%">
+            <stop offset="0%" stop-color="${c.light}"/>
+            <stop offset="56%" stop-color="${c.main}"/>
+            <stop offset="100%" stop-color="${c.dark}"/>
+          </radialGradient>
+        </defs>
+      `;
+
+      let shape = '';
+      switch (itemId) {
+        case 'ball':
+          shape = `
+            <circle cx="100" cy="100" r="74" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
+            <path d="M44 52 Q100 84 156 52" fill="none" stroke="${uncolored ? stroke : '#FFFFFF'}" stroke-width="6" opacity="${uncolored ? 0.5 : 0.85}"/>
+            <path d="M44 148 Q100 116 156 148" fill="none" stroke="${uncolored ? stroke : '#FFFFFF'}" stroke-width="6" opacity="${uncolored ? 0.5 : 0.85}"/>
+            <circle cx="100" cy="100" r="18" fill="${fillLight}" stroke="${stroke}" stroke-width="3.5"/>
+          `;
+          break;
+        case 'wheel':
+          shape = `
+            <circle cx="100" cy="100" r="74" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillDark : '#334155')}" stroke="${stroke}" stroke-width="${sw}"/>
+            <circle cx="100" cy="100" r="48" fill="${fillMain}" stroke="${stroke}" stroke-width="4"/>
+            <line x1="100" y1="52" x2="100" y2="148" stroke="${stroke}" stroke-width="5"/>
+            <line x1="52" y1="100" x2="148" y2="100" stroke="${stroke}" stroke-width="5"/>
+            <circle cx="100" cy="100" r="16" fill="${fillSoft}" stroke="${stroke}" stroke-width="4"/>
+          `;
+          break;
+        case 'plate':
+          shape = `
+            <circle cx="100" cy="100" r="74" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
+            <circle cx="100" cy="100" r="50" fill="${fillLight}" stroke="${stroke}" stroke-width="3.5" stroke-dasharray="10 6"/>
+            ${!uncolored ? `<path d="M56 64 Q72 48 92 52" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.72"/>` : ''}
+          `;
+          break;
+        case 'clock_round':
+          shape = `
+            <circle cx="100" cy="100" r="74" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
+            <circle cx="100" cy="100" r="56" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillSoft : '#FFFBEB')}" stroke="${stroke}" stroke-width="4"/>
+            <line x1="100" y1="100" x2="100" y2="66" stroke="${stroke}" stroke-width="6" stroke-linecap="round"/>
+            <line x1="100" y1="100" x2="128" y2="100" stroke="${uncolored ? stroke : c.dark}" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="6" fill="${stroke}"/>
+          `;
+          break;
+        case 'sun':
+          shape = `
+            <g stroke="${uncolored ? stroke : (monochrome ? c.main : '#F59E0B')}" stroke-width="9" stroke-linecap="round">
+              <line x1="100" y1="14" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="186"/>
+              <line x1="14" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="186" y2="100"/>
+              <line x1="38" y1="38" x2="52" y2="52"/><line x1="148" y1="148" x2="162" y2="162"/>
+              <line x1="162" y1="38" x2="148" y2="52"/><line x1="52" y1="148" x2="38" y2="162"/>
+            </g>
+            <circle cx="100" cy="100" r="54" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillMain : '#FACC15')}" stroke="${stroke}" stroke-width="${sw}"/>
+            <circle cx="84" cy="92" r="5" fill="${stroke}"/><circle cx="116" cy="92" r="5" fill="${stroke}"/>
+            <path d="M84 112 Q100 126 116 112" fill="none" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+          `;
+          break;
+        case 'orange':
+          shape = `
+            <circle cx="100" cy="106" r="68" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillMain : '#FB923C')}" stroke="${stroke}" stroke-width="${sw}"/>
+            <path d="M100 38 L100 22" stroke="${stroke}" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="116" cy="28" rx="16" ry="8" transform="rotate(-18 116 28)" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillLight : '#22C55E')}" stroke="${stroke}" stroke-width="3.5"/>
+          `;
+          break;
+        case 'lifebuoy':
+          shape = `
+            <circle cx="100" cy="100" r="74" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
+            <path d="M100 26 L100 62 M100 138 L100 174 M26 100 L62 100 M138 100 L174 100" stroke="#FFFFFF" stroke-width="18"/>
+            <circle cx="100" cy="100" r="74" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
+            <circle cx="100" cy="100" r="36" fill="#FFFFFF" stroke="${stroke}" stroke-width="${sw}"/>
+          `;
+          break;
+        case 'drum':
+          shape = `
+            <circle cx="100" cy="100" r="74" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
+            <circle cx="100" cy="100" r="58" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillSoft : '#FEF3C7')}" stroke="${stroke}" stroke-width="4"/>
+            <circle cx="100" cy="100" r="22" fill="${fillDark}" stroke="${stroke}" stroke-width="3.5"/>
+          `;
+          break;
+        case 'coin':
+          shape = `
+            <circle cx="100" cy="100" r="72" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillMain : '#FACC15')}" stroke="${stroke}" stroke-width="${sw}"/>
+            <circle cx="100" cy="100" r="56" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillLight : '#FDE047')}" stroke="${stroke}" stroke-width="4" stroke-dasharray="8 5"/>
+            <polygon points="100,66 109,88 132,90 114,105 120,128 100,115 80,128 86,105 68,90 91,88" fill="${fillMain}" stroke="${stroke}" stroke-width="3"/>
+          `;
+          break;
+        case 'pizza':
+          shape = `
+            <circle cx="100" cy="100" r="74" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillDark : '#F59E0B')}" stroke="${stroke}" stroke-width="${sw}"/>
+            <circle cx="100" cy="100" r="60" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillLight : '#FEF08A')}" stroke="${stroke}" stroke-width="3.5"/>
+            <line x1="100" y1="40" x2="100" y2="160" stroke="${stroke}" stroke-width="3"/>
+            <line x1="40" y1="100" x2="160" y2="100" stroke="${stroke}" stroke-width="3"/>
+            <circle cx="76" cy="76" r="10" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillMain : '#EF4444')}" stroke="${stroke}" stroke-width="2.5"/>
+            <circle cx="124" cy="78" r="10" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillMain : '#EF4444')}" stroke="${stroke}" stroke-width="2.5"/>
+            <circle cx="78" cy="124" r="10" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillMain : '#EF4444')}" stroke="${stroke}" stroke-width="2.5"/>
+            <circle cx="124" cy="122" r="10" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillMain : '#EF4444')}" stroke="${stroke}" stroke-width="2.5"/>
+          `;
+          break;
+
+        /* ===== ĐỒ VẬT DẠNG HÌNH VUÔNG ===== */
+        case 'gift':
+          shape = `
+            <rect x="28" y="42" width="144" height="132" rx="0" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="86" y="42" width="28" height="132" fill="${fillLight}" stroke="${stroke}" stroke-width="3.5"/>
+            <rect x="28" y="94" width="144" height="28" fill="${fillLight}" stroke="${stroke}" stroke-width="3.5"/>
+            <path d="M100 42 C72 16 56 36 86 42 Z" fill="${fillLight}" stroke="${stroke}" stroke-width="4"/>
+            <path d="M100 42 C128 16 144 36 114 42 Z" fill="${fillLight}" stroke="${stroke}" stroke-width="4"/>
+          `;
+          break;
+        case 'handkerchief':
+          shape = `
+            <rect x="28" y="28" width="144" height="144" rx="0" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="42" y="42" width="116" height="116" fill="none" stroke="${uncolored ? stroke : '#FFFFFF'}" stroke-width="4" stroke-dasharray="10 6"/>
+            <polygon points="100,72 108,90 128,92 113,105 117,124 100,114 83,124 87,105 72,92 92,90" fill="${fillLight}" stroke="${stroke}" stroke-width="3"/>
+          `;
+          break;
+        case 'frame':
+          shape = `
+            <rect x="26" y="26" width="148" height="148" rx="0" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="48" y="48" width="104" height="104" fill="${fillSoft}" stroke="${stroke}" stroke-width="4"/>
+            <polygon points="52,148 86,104 114,132 132,114 148,148" fill="${fillLight}" stroke="${stroke}" stroke-width="3"/>
+          `;
+          break;
+        case 'window_sq':
+          shape = `
+            <rect x="26" y="26" width="148" height="148" rx="0" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="40" y="40" width="54" height="54" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillSoft : '#E0F2FE')}" stroke="${stroke}" stroke-width="4"/>
+            <rect x="106" y="40" width="54" height="54" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillSoft : '#E0F2FE')}" stroke="${stroke}" stroke-width="4"/>
+            <rect x="40" y="106" width="54" height="54" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillSoft : '#E0F2FE')}" stroke="${stroke}" stroke-width="4"/>
+            <rect x="106" y="106" width="54" height="54" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillSoft : '#E0F2FE')}" stroke="${stroke}" stroke-width="4"/>
+          `;
+          break;
+        case 'tile':
+          shape = `
+            <rect x="26" y="26" width="148" height="148" rx="0" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="44" y="44" width="112" height="112" fill="${fillSoft}" stroke="${stroke}" stroke-width="3.5"/>
+            <polygon points="100,52 148,100 100,148 52,100" fill="${fillLight}" stroke="${stroke}" stroke-width="3.5"/>
+          `;
+          break;
+        case 'pillow':
+          shape = `
+            <rect x="30" y="30" width="140" height="140" rx="0" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="46" y="46" width="108" height="108" fill="${fillLight}" stroke="${stroke}" stroke-width="3.5"/>
+            <circle cx="100" cy="100" r="14" fill="${fillDark}" stroke="${stroke}" stroke-width="3.5"/>
+          `;
+          break;
+        case 'clock_sq':
+          shape = `
+            <rect x="26" y="26" width="148" height="148" rx="0" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="44" y="44" width="112" height="112" fill="${fillSoft}" stroke="${stroke}" stroke-width="4"/>
+            <line x1="100" y1="100" x2="100" y2="62" stroke="${stroke}" stroke-width="6" stroke-linecap="round"/>
+            <line x1="100" y1="100" x2="132" y2="100" stroke="${uncolored ? stroke : c.dark}" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="6" fill="${stroke}"/>
+          `;
+          break;
+        case 'wood_block':
+          shape = `
+            <rect x="26" y="26" width="148" height="148" rx="0" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="46" y="46" width="108" height="108" fill="${fillLight}" stroke="${stroke}" stroke-width="4"/>
+            <text x="100" y="118" text-anchor="middle" font-size="60" font-weight="900" fill="${stroke}">A</text>
+          `;
+          break;
+        case 'banh_chung':
+          shape = `
+            <rect x="28" y="28" width="144" height="144" rx="0" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillMain : '#22C55E')}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="64" y="28" width="12" height="144" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillLight : '#FEF08A')}" stroke="${stroke}" stroke-width="2.5"/>
+            <rect x="124" y="28" width="12" height="144" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillLight : '#FEF08A')}" stroke="${stroke}" stroke-width="2.5"/>
+            <rect x="28" y="64" width="144" height="12" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillLight : '#FEF08A')}" stroke="${stroke}" stroke-width="2.5"/>
+            <rect x="28" y="124" width="144" height="12" fill="${uncolored ? '#FFFFFF' : (monochrome ? fillLight : '#FEF08A')}" stroke="${stroke}" stroke-width="2.5"/>
+          `;
+          break;
+        case 'chessboard':
+          shape = `
+            <rect x="28" y="28" width="144" height="144" rx="0" fill="#FFFFFF" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+            <rect x="28" y="28" width="48" height="48" fill="${fillMain}" stroke="${stroke}" stroke-width="2.5"/>
+            <rect x="124" y="28" width="48" height="48" fill="${fillMain}" stroke="${stroke}" stroke-width="2.5"/>
+            <rect x="76" y="76" width="48" height="48" fill="${fillMain}" stroke="${stroke}" stroke-width="2.5"/>
+            <rect x="28" y="124" width="48" height="48" fill="${fillMain}" stroke="${stroke}" stroke-width="2.5"/>
+            <rect x="124" y="124" width="48" height="48" fill="${fillMain}" stroke="${stroke}" stroke-width="2.5"/>
+            <rect x="28" y="28" width="144" height="144" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
+          `;
+          break;
+        default:
+          shape = `<circle cx="100" cy="100" r="72" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      }
+
+      return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${defs}${shape}</svg>`;
+    }
+
+    function renderCircleRampSVG() {
+      return `
+        <svg viewBox="0 0 540 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <path d="M24,104 L496,216 L24,216 Z" fill="#86EFAC" stroke="#16A34A" stroke-width="5" stroke-linejoin="round"/>
+          <line x1="24" y1="104" x2="496" y2="216" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+          <line x1="24" y1="104" x2="496" y2="216" stroke="#F59E0B" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+          <circle cx="88" cy="64" r="42" fill="#FFFFFF" stroke="#EF4444" stroke-width="6" stroke-dasharray="10 6"/>
+          <text x="88" y="70" text-anchor="middle" font-size="14" font-weight="900" fill="#B91C1C">TRÒN</text>
+          <line x1="484" y1="148" x2="484" y2="216" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="484,150 526,164 484,180" fill="#EF4444" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="315" y="64" text-anchor="middle" font-size="22" font-weight="900" fill="#0F172A">ĐƯỜNG ĐUA HÌNH TRÒN 🏁</text>
+        </svg>
+      `;
+    }
+
+    function renderHouseFrameSVG(shapeType, colorObj = null) {
+      const isCircle = shapeType === 'circle';
+      const c = colorObj || (isCircle ? SHAPE_COLORS[0] : SHAPE_COLORS[2]);
+      const roofColor = c.main;
+      const roofTextColor = c.textOnMain || '#FFFFFF';
+      const wallFill = c.soft;
+      const wallStroke = c.dark;
+      const doorSvg = isCircle
+        ? `<circle cx="140" cy="134" r="46" fill="#FFFFFF" stroke="${c.main}" stroke-width="7" stroke-dasharray="11 7"/>`
+        : `<rect x="94" y="88" width="92" height="92" rx="0" fill="#FFFFFF" stroke="${c.main}" stroke-width="7" stroke-dasharray="11 7"/>`;
+
+      return `
+        <svg class="house-svg" viewBox="0 0 280 215" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="140,12 22,76 258,76" fill="${roofColor}" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="40" y="76" width="200" height="122" rx="14" fill="${wallFill}" stroke="${wallStroke}" stroke-width="5"/>
+          ${doorSvg}
+          <text x="140" y="60" text-anchor="middle" font-size="18" font-weight="900" fill="${roofTextColor}">
+            ${isCircle ? 'NHÀ HÌNH TRÒN' : 'NHÀ HÌNH VUÔNG'}
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderPaintPotSVG(colorObj) {
+      const c = colorObj || SHAPE_COLORS[0];
+      return `
+        <svg width="64" height="66" viewBox="0 0 120 126" xmlns="http://www.w3.org/2000/svg">
+          <rect x="22" y="34" width="76" height="78" rx="16" fill="${c.main}" stroke="#1E293B" stroke-width="5"/>
+          <ellipse cx="60" cy="34" rx="38" ry="12" fill="${c.light}" stroke="#1E293B" stroke-width="5"/>
+          <path d="M36 42 Q46 66 56 44 Q68 70 80 42" fill="${c.light}" opacity="0.92"/>
+          <rect x="34" y="62" width="10" height="34" rx="5" fill="#FFFFFF" opacity="0.38"/>
+        </svg>
+        <div style="font-size:0.86rem;font-weight:900;color:#1E293B;margin-top:2px;">${c.label}</div>
+      `;
+    }
+
+    function renderMixPaintSceneSVG(scene, paintedTarget, fillColor) {
+      const cFill = paintedTarget === 'circle' ? fillColor : '#FFFFFF';
+      const sFill = paintedTarget === 'square' ? fillColor : '#FFFFFF';
+      const sw = 5;
+      const stroke = '#1E293B';
+
+      if (scene === 'house') {
+        return `
+          <svg viewBox="0 0 540 260" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="218" width="540" height="42" fill="#E2E8F0"/>
+            <rect x="228" y="42" width="26" height="48" fill="#F8FAFC" stroke="${stroke}" stroke-width="4.5"/>
+            <polygon points="180,26 52,108 308,108" fill="#F8FAFC" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+            <rect x="82" y="108" width="196" height="114" fill="#F8FAFC" stroke="${stroke}" stroke-width="${sw}"/>
+            <rect x="98" y="148" width="44" height="74" rx="4" fill="#E2E8F0" stroke="${stroke}" stroke-width="4"/>
+            <circle cx="132" cy="186" r="4" fill="${stroke}"/>
+            <g class="paint-part" data-part="square">
+              <rect x="166" y="124" width="88" height="88" rx="0" fill="${sFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <line x1="210" y1="124" x2="210" y2="212" stroke="${stroke}" stroke-width="4"/>
+              <line x1="166" y1="168" x2="254" y2="168" stroke="${stroke}" stroke-width="4"/>
+            </g>
+            <g class="paint-part" data-part="circle">
+              <g stroke="${stroke}" stroke-width="5" stroke-linecap="round">
+                <line x1="422" y1="12" x2="422" y2="28"/><line x1="422" y1="132" x2="422" y2="148"/>
+                <line x1="354" y1="80" x2="370" y2="80"/><line x1="474" y1="80" x2="490" y2="80"/>
+                <line x1="374" y1="32" x2="386" y2="44"/><line x1="458" y1="116" x2="470" y2="128"/>
+                <line x1="470" y1="32" x2="458" y2="44"/><line x1="386" y1="116" x2="374" y2="128"/>
+              </g>
+              <circle cx="422" cy="80" r="46" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <circle cx="408" cy="74" r="4.5" fill="${stroke}"/><circle cx="436" cy="74" r="4.5" fill="${stroke}"/>
+              <path d="M408 90 Q422 100 436 90" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (scene === 'truck') {
+        return `
+          <svg viewBox="0 0 540 260" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="226" width="512" height="10" rx="5" fill="#CBD5E1"/>
+            <rect x="144" y="176" width="304" height="22" rx="6" fill="#475569" stroke="${stroke}" stroke-width="4.5"/>
+            <path d="M296,86 L380,86 C390,86 398,92 404,102 L432,140 L442,146 L442,192 L296,192 Z"
+                  fill="#F8FAFC" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+            <path d="M314,102 L376,102 L408,140 L314,140 Z" fill="#E0F2FE" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="320" y1="158" x2="340" y2="158" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="422" y="154" width="18" height="16" rx="4" fill="#FEF08A" stroke="${stroke}" stroke-width="3.5"/>
+            <rect x="434" y="178" width="22" height="14" rx="5" fill="#94A3B8" stroke="${stroke}" stroke-width="3.5"/>
+            <g class="paint-part" data-part="square">
+              <rect x="156" y="44" width="140" height="140" rx="0" fill="${sFill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+              <line x1="156" y1="91" x2="296" y2="91" stroke="${stroke}" stroke-width="3" stroke-dasharray="10 6" opacity="0.55"/>
+              <line x1="156" y1="138" x2="296" y2="138" stroke="${stroke}" stroke-width="3" stroke-dasharray="10 6" opacity="0.55"/>
+            </g>
+            <g class="paint-part" data-part="circle">
+              <circle cx="224" cy="196" r="34" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <circle cx="224" cy="196" r="14" fill="#FFFFFF" stroke="${stroke}" stroke-width="4"/>
+              <circle cx="224" cy="196" r="5" fill="${stroke}"/>
+              <circle cx="378" cy="196" r="34" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <circle cx="378" cy="196" r="14" fill="#FFFFFF" stroke="${stroke}" stroke-width="4"/>
+              <circle cx="378" cy="196" r="5" fill="${stroke}"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (scene === 'robot') {
+        return `
+          <svg viewBox="0 0 540 260" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="270" cy="248" rx="92" ry="8" fill="#CBD5E1"/>
+            <line x1="270" y1="12" x2="270" y2="28" stroke="${stroke}" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="270" cy="11" r="7" fill="#F8FAFC" stroke="${stroke}" stroke-width="4"/>
+            <rect x="214" y="54" width="14" height="24" rx="4" fill="#CBD5E1" stroke="${stroke}" stroke-width="4"/>
+            <rect x="312" y="54" width="14" height="24" rx="4" fill="#CBD5E1" stroke="${stroke}" stroke-width="4"/>
+            <rect x="254" y="102" width="32" height="14" fill="#94A3B8" stroke="${stroke}" stroke-width="4"/>
+            <rect x="182" y="124" width="38" height="18" rx="7" fill="#CBD5E1" stroke="${stroke}" stroke-width="4"/>
+            <rect x="168" y="128" width="18" height="44" rx="7" fill="#E2E8F0" stroke="${stroke}" stroke-width="4"/>
+            <path d="M166,172 C160,184 172,190 176,180 M188,172 C194,184 182,190 178,180" fill="none" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="320" y="124" width="38" height="18" rx="7" fill="#CBD5E1" stroke="${stroke}" stroke-width="4"/>
+            <rect x="354" y="128" width="18" height="44" rx="7" fill="#E2E8F0" stroke="${stroke}" stroke-width="4"/>
+            <path d="M352,172 C346,184 358,190 362,180 M374,172 C380,184 368,190 364,180" fill="none" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="232" y="212" width="24" height="26" fill="#CBD5E1" stroke="${stroke}" stroke-width="4"/>
+            <rect x="222" y="232" width="42" height="14" rx="5" fill="#94A3B8" stroke="${stroke}" stroke-width="4"/>
+            <rect x="284" y="212" width="24" height="26" fill="#CBD5E1" stroke="${stroke}" stroke-width="4"/>
+            <rect x="276" y="232" width="42" height="14" rx="5" fill="#94A3B8" stroke="${stroke}" stroke-width="4"/>
+            <g class="paint-part" data-part="square">
+              <rect x="220" y="114" width="100" height="100" rx="0" fill="${sFill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+              <rect x="234" y="132" width="72" height="34" rx="6" fill="#FFFFFF" stroke="${stroke}" stroke-width="3.5" opacity="0.9"/>
+              <circle cx="250" cy="149" r="5.5" fill="#EF4444" stroke="${stroke}" stroke-width="2.5"/>
+              <circle cx="270" cy="149" r="5.5" fill="#FACC15" stroke="${stroke}" stroke-width="2.5"/>
+              <circle cx="290" cy="149" r="5.5" fill="#2563EB" stroke="${stroke}" stroke-width="2.5"/>
+              <line x1="238" y1="184" x2="302" y2="184" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/>
+              <line x1="246" y1="196" x2="294" y2="196" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="paint-part" data-part="circle">
+              <circle cx="270" cy="66" r="42" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="244" y="48" width="52" height="22" rx="10" fill="#FFFFFF" stroke="${stroke}" stroke-width="3.5"/>
+              <circle cx="258" cy="59" r="5" fill="${stroke}"/><circle cx="282" cy="59" r="5" fill="${stroke}"/>
+              <path d="M254 82 Q270 92 286 82" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (scene === 'train') {
+        return `
+          <svg viewBox="0 0 540 260" xmlns="http://www.w3.org/2000/svg">
+            <line x1="16" y1="226" x2="524" y2="226" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
+            <g stroke="#94A3B8" stroke-width="5" stroke-linecap="round">
+              <line x1="50" y1="226" x2="42" y2="240"/><line x1="100" y1="226" x2="92" y2="240"/>
+              <line x1="150" y1="226" x2="142" y2="240"/><line x1="200" y1="226" x2="192" y2="240"/>
+              <line x1="250" y1="226" x2="242" y2="240"/><line x1="300" y1="226" x2="292" y2="240"/>
+              <line x1="350" y1="226" x2="342" y2="240"/><line x1="400" y1="226" x2="392" y2="240"/>
+              <line x1="450" y1="226" x2="442" y2="240"/><line x1="500" y1="226" x2="492" y2="240"/>
+            </g>
+            <circle cx="424" cy="36" r="11" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="446" cy="24" r="14" fill="#F1F5F9" stroke="#94A3B8" stroke-width="3"/>
+            <rect x="234" y="168" width="52" height="14" rx="4" fill="#475569" stroke="${stroke}" stroke-width="4"/>
+            <rect x="284" y="68" width="84" height="122" rx="6" fill="#F8FAFC" stroke="${stroke}" stroke-width="${sw}"/>
+            <rect x="276" y="56" width="100" height="14" rx="5" fill="#CBD5E1" stroke="${stroke}" stroke-width="4"/>
+            <rect x="302" y="84" width="48" height="40" rx="5" fill="#E0F2FE" stroke="${stroke}" stroke-width="4"/>
+            <rect x="368" y="106" width="96" height="84" rx="8" fill="#F8FAFC" stroke="${stroke}" stroke-width="${sw}"/>
+            <path d="M406,106 L402,54 L434,54 L430,106 Z" fill="#CBD5E1" stroke="${stroke}" stroke-width="4.5" stroke-linejoin="round"/>
+            <polygon points="464,158 504,190 464,190" fill="#94A3B8" stroke="${stroke}" stroke-width="4.5" stroke-linejoin="round"/>
+            <rect x="276" y="182" width="194" height="12" rx="4" fill="#475569" stroke="${stroke}" stroke-width="3.5"/>
+            <g class="paint-part" data-part="square">
+              <rect x="110" y="66" width="124" height="124" rx="0" fill="${sFill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
+              <rect x="124" y="88" width="38" height="38" rx="4" fill="#FFFFFF" stroke="${stroke}" stroke-width="4"/>
+              <rect x="182" y="88" width="38" height="38" rx="4" fill="#FFFFFF" stroke="${stroke}" stroke-width="4"/>
+            </g>
+            <rect x="102" y="184" width="140" height="10" rx="4" fill="#475569" stroke="${stroke}" stroke-width="3.5"/>
+            <g class="paint-part" data-part="circle">
+              <circle cx="142" cy="198" r="24" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <circle cx="142" cy="198" r="8" fill="#FFFFFF" stroke="${stroke}" stroke-width="3.5"/>
+              <circle cx="202" cy="198" r="24" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <circle cx="202" cy="198" r="8" fill="#FFFFFF" stroke="${stroke}" stroke-width="3.5"/>
+              <circle cx="326" cy="198" r="28" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <circle cx="326" cy="198" r="10" fill="#FFFFFF" stroke="${stroke}" stroke-width="3.5"/>
+              <circle cx="424" cy="198" r="26" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+              <circle cx="424" cy="198" r="9" fill="#FFFFFF" stroke="${stroke}" stroke-width="3.5"/>
+              <line x1="326" y1="198" x2="424" y2="198" stroke="${stroke}" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 540 260" xmlns="http://www.w3.org/2000/svg">
+          <g class="paint-part" data-part="circle">
+            <circle cx="160" cy="130" r="76" fill="${cFill}" stroke="${stroke}" stroke-width="${sw}"/>
+            <path d="M104 82 Q160 116 216 82" fill="none" stroke="${stroke}" stroke-width="4.5"/>
+            <path d="M104 178 Q160 144 216 178" fill="none" stroke="${stroke}" stroke-width="4.5"/>
+          </g>
+          <g class="paint-part" data-part="square">
+            <rect x="306" y="54" width="152" height="152" rx="0" fill="${sFill}" stroke="${stroke}" stroke-width="${sw}"/>
+            <rect x="330" y="78" width="104" height="104" rx="0" fill="none" stroke="${stroke}" stroke-width="4"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderBranchIcons() {
+      document.getElementById('branchIcon1').innerHTML = `
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <line x1="92" y1="92" x2="124" y2="124" stroke="#2563EB" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="58" cy="58" r="42" fill="#E0F2FE" stroke="#FFD600" stroke-width="12"/>
+          <circle cx="47" cy="58" r="14" fill="#EF4444" stroke="#FFFFFF" stroke-width="3"/>
+          <rect x="64" y="45" width="24" height="24" rx="0" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+        </svg>
+      `;
+      document.getElementById('branchIcon2').innerHTML = `
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="70,16 18,54 122,54" fill="#F59E0B" stroke="#B45309" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="28" y="54" width="84" height="68" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+          <circle cx="53" cy="88" r="16" fill="#EF4444" stroke="#FFFFFF" stroke-width="3"/>
+          <rect x="75" y="72" width="28" height="28" rx="0" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+        </svg>
+      `;
+      document.getElementById('branchIcon3').innerHTML = `
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <path d="M72 22 C36 22 14 48 14 78 C14 106 38 122 66 122 C78 122 86 114 84 104 C82 94 90 88 102 88 C118 88 126 76 126 62 C126 38 102 22 72 22 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="4.5"/>
+          <circle cx="44" cy="58" r="12" fill="#EF4444"/>
+          <circle cx="74" cy="46" r="12" fill="#FACC15"/>
+          <circle cx="102" cy="62" r="12" fill="#2563EB"/>
+          <path d="M84 114 L120 74" stroke="#2563EB" stroke-width="9" stroke-linecap="round"/>
+          <path d="M74 124 C78 112 86 108 92 114 C88 122 82 126 74 124 Z" fill="#EF4444"/>
+        </svg>
+      `;
+    }
+
+    function renderStarSVG(filled) {
+      return `
+        <svg class="star-dot ${filled ? 'filled' : ''}" viewBox="0 0 40 40">
+          <polygon points="20,3 25,14 37,15 28,23 31,35 20,29 9,35 12,23 3,15 15,14"
+            fill="${filled ? '#FFD600' : '#E2E8F0'}"
+            stroke="${filled ? '#CA8A04' : '#94A3B8'}"
+            stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       MODULE 3: HỆ THỐNG ÂM THANH GIỌNG NỮ TIẾNG VIỆT MIỀN NAM TO RÕ
+       - Khóa 100% Tiếng Việt (không bao giờ rơi về tiếng Anh)
+       - Ưu tiên Hoài My Natural/Online, Hoài My, Cô Linh, Google Tiếng Việt
+       - Tốc độ 0.89, cao độ 1.04, âm lượng 1.0, auto-ducking nhạc nền 0.008
+       ========================================================================== */
+    const WELCOME_GREETING = 'Xin chào các bé! Hôm nay chúng mình cùng chơi với bạn Hình Tròn và bạn Hình Vuông nha!';
+
+    const RECORDABLE_CLIPS = [
+      { key: 'welcome', label: 'Lời chào mở màn', text: WELCOME_GREETING },
+      { key: 'correct_circle', label: 'Khen đúng Hình tròn (lăn được)', text: 'Hoan hô! Bé giỏi quá! Hình tròn lăn được!' },
+      { key: 'correct_square', label: 'Khen đúng Hình vuông (không lăn)', text: 'Giỏi quá! Đây là hình vuông, hình vuông có cạnh góc không lăn được!' },
+      { key: 'wrong', label: 'Động viên thử lại', text: 'Ồ, chưa đúng rồi! Bé nhìn kỹ lại và chọn lại nha!' },
+      { key: 'complete', label: 'Chúc mừng hoàn thành', text: 'Chúc mừng bé! Con đã hoàn thành trò chơi rồi!' }
+    ];
+
+    const PRELOAD_MP3_KEYS = [
+      'welcome', 'correct_circle', 'correct_square', 'correct_circle_obj', 'correct_square_obj',
+      'wrong', 'complete',
+      'intro_circle', 'intro_square', 'intro_mix',
+      'tap_circle', 'tap_square', 'drag_circle', 'drag_square', 'drag_both', 'drag_both_obj',
+      'correct_both_shape', 'correct_both_obj',
+      'paint_circle', 'paint_square'
+    ];
+
+    function createSilentWavUrl() {
+      const sampleRate = 8000;
+      const numSamples = 400;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+    }
+
+    class AudioManager {
+      constructor() {
+        this.ctx = null;
+        this.voiceEnabled = true;
+        this.musicEnabled = true;
+        this.bgTimer = null;
+        this.bgStep = 0;
+        this.isSpeaking = false;
+        this.viVoice = null;
+        this.viVoices = [];
+        this.voiceMode = 'auto';
+        this.userSelectedMode = false;
+        this.currentUtterance = null;
+        this.ttsPlayer = document.getElementById('ttsPlayer');
+        this.silentWavUrl = createSilentWavUrl();
+        this.playerUnlocked = false;
+        this.keepAliveTimer = null;
+        this.recordedClips = this.loadRecordedClips();
+        this.activeRecorder = null;
+        this.recordingKey = null;
+        this.unlocked = false;
+        this.speechToken = 0;
+        this.activeTimers = [];
+        this.localAudioFiles = {};
+        this.lastSourceUsed = 'Chưa phát';
+        if (this.ttsPlayer) {
+          this.ttsPlayer.removeAttribute('crossorigin');
+          this.ttsPlayer.referrerPolicy = 'no-referrer';
+          this.ttsPlayer.playsInline = true;
+        }
+        this.initVoices();
+        this.preloadAvailableLocalAudio();
+      }
+
+      updateDiagInfo(sourceLabel = null) {
+        if (sourceLabel) this.lastSourceUsed = sourceLabel;
+        const diagEl = document.getElementById('voiceDiagBox');
+        if (!diagEl) return;
+        const ctxState = this.ctx ? (this.ctx.state === 'running' ? 'Đã mở' : 'Đang chờ chạm') : 'Chưa mở';
+        const sysCount = this.viVoices.length;
+        const localCount = Object.keys(this.localAudioFiles).length;
+        diagEl.innerHTML = `🔊 Loa hiệu ứng: <b>${ctxState}</b> • Giọng Việt trên máy: <b>${sysCount}</b> • File âm thanh GitHub: <b>${localCount}</b><br/>📡 Kênh đang dùng: <b>${this.lastSourceUsed}</b>`;
+      }
+
+      preloadAvailableLocalAudio() {
+        if (window.location.protocol === 'file:') return;
+        PRELOAD_MP3_KEYS.forEach(key => {
+          const mp3Path = `./assets/audio/${key}.mp3`;
+          const webmPath = `./assets/audio/${key}.webm`;
+          fetch(mp3Path, { method: 'HEAD' })
+            .then(res => {
+              if (res.ok) {
+                this.localAudioFiles[key] = mp3Path;
+                this.updateDiagInfo();
+                return null;
+              }
+              return fetch(webmPath, { method: 'HEAD' });
+            })
+            .then(res => {
+              if (res && res.ok) {
+                this.localAudioFiles[key] = webmPath;
+                this.updateDiagInfo();
+              }
+            })
+            .catch(() => {});
+        });
+      }
+
+      clearActiveTimers() {
+        this.activeTimers.forEach(id => clearTimeout(id));
+        this.activeTimers = [];
+        if (this.keepAliveTimer) {
+          clearInterval(this.keepAliveTimer);
+          this.keepAliveTimer = null;
+        }
+      }
+
+      addTimer(fn, ms) {
+        const id = setTimeout(() => {
+          this.activeTimers = this.activeTimers.filter(t => t !== id);
+          fn();
+        }, ms);
+        this.activeTimers.push(id);
+        return id;
+      }
+
+      loadRecordedClips() {
+        try {
+          const raw = localStorage.getItem('bv_hinh_hoc_recorded_v3');
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+
+      saveRecordedClips() {
+        try { localStorage.setItem('bv_hinh_hoc_recorded_v3', JSON.stringify(this.recordedClips)); } catch (e) {}
+      }
+
+      isStrictVietnameseVoice(v) {
+        if (!v) return false;
+        const lang = (v.lang || '').toLowerCase();
+        const name = (v.name || '').toLowerCase();
+        return lang.startsWith('vi') || name.includes('vietnam') || name.includes('hoaimy') || name.includes('hoai my') || name.includes('linh');
+      }
+
+      pickBestFemaleVietnameseVoice(viVoices) {
+        if (!viVoices || viVoices.length === 0) return null;
+        const priority = [
+          v => /hoaimy.*natural|hoai my.*natural|hoaimy.*online/i.test(v.name || ''),
+          v => /hoaimy|hoai my/i.test(v.name || ''),
+          v => /\blinh\b/i.test(v.name || ''),
+          v => /google.*tiếng việt|google.*vietnam|vi-vn.*a\b/i.test(v.name || ''),
+          v => /female|nữ|mai|lan|my|ngoc|thao|trinh/i.test(v.name || ''),
+          v => !/namminh|nam minh|\ban\b|male|minh\b/i.test(v.name || '')
+        ];
+        for (const test of priority) {
+          const found = viVoices.find(test);
+          if (found) return found;
+        }
+        return viVoices[0];
+      }
+
+      formatVietnameseVoiceName(v) {
+        const raw = (v && v.name) ? v.name : '';
+        if (/hoaimy|hoai my/i.test(raw)) return '⭐ Cô Hoài My (Nữ miền Nam - Rất rõ)';
+        if (/\blinh\b/i.test(raw)) return '⭐ Cô Linh (Nữ miền Nam - Rất rõ)';
+        if (/namminh|nam minh/i.test(raw)) return '🎙️ Thầy Nam Minh (Tiếng Việt)';
+        if (/google/i.test(raw)) return '🎙️ Giọng nữ Tiếng Việt (Google)';
+        return '🎙️ Giọng Tiếng Việt trên máy';
+      }
+
+      refreshSystemVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const viVoices = voices.filter(v => this.isStrictVietnameseVoice(v));
+        this.viVoices = viVoices;
+        this.viVoice = this.pickBestFemaleVietnameseVoice(viVoices);
+        if (!this.userSelectedMode) {
+          this.voiceMode = this.viVoice ? 'system_vi' : 'online_vi';
+        }
+        this.renderVoiceMenu();
+      }
+
+      setVoiceAlert(msg = '') {
+        const alertEl = document.getElementById('voiceAlertBox');
+        if (!alertEl) return;
+        if (!msg) {
+          alertEl.classList.add('hidden');
+          alertEl.textContent = '';
+        } else {
+          alertEl.textContent = msg;
+          alertEl.classList.remove('hidden');
+        }
+      }
+
+      unlock(willSpeakNow = false) {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().then(() => this.updateDiagInfo()).catch(() => {});
+        }
+        if (this.ttsPlayer) {
+          this.ttsPlayer.removeAttribute('crossorigin');
+          this.ttsPlayer.referrerPolicy = 'no-referrer';
+          this.ttsPlayer.playsInline = true;
+          this.ttsPlayer.muted = false;
+          this.ttsPlayer.volume = 1.0;
+          if (!willSpeakNow && !this.playerUnlocked && !this.isSpeaking) {
+            this.playerUnlocked = true;
+            try {
+              this.ttsPlayer.src = this.silentWavUrl;
+              const p = this.ttsPlayer.play();
+              if (p && typeof p.catch === 'function') p.catch(() => { this.playerUnlocked = false; });
+            } catch (e) { this.playerUnlocked = false; }
+          }
+        }
+        if ('speechSynthesis' in window) {
+          try {
+            this.refreshSystemVoices();
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          } catch (e) {}
+        }
+        this.unlocked = true;
+        this.updateDiagInfo();
+        if (this.musicEnabled) this.startMusic();
+      }
+
+      initVoices() {
+        if (!('speechSynthesis' in window)) {
+          this.voiceMode = 'online_vi';
+          this.renderVoiceMenu();
+          return;
+        }
+        const pick = () => this.refreshSystemVoices();
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+        setTimeout(pick, 350);
+        setTimeout(pick, 1200);
+        setTimeout(pick, 2500);
+      }
+
+      renderVoiceMenu() {
+        const listEl = document.getElementById('voiceList');
+        const statusEl = document.getElementById('voiceStatusBadge');
+        if (!listEl) return;
+        listEl.innerHTML = '';
+
+        if (statusEl) {
+          if (this.voiceMode === 'system_vi' && this.viVoice) {
+            const label = this.formatVietnameseVoiceName(this.viVoice).replace(/^[^\s]+\s/, '');
+            statusEl.innerHTML = `✅ Đang phát: <b>${label}</b> (khóa 100% Tiếng Việt).`;
+          } else {
+            statusEl.innerHTML = '✅ Đang phát: <b>Giọng nữ Tiếng Việt chuẩn trực tuyến</b> (khóa 100% Tiếng Việt).';
+          }
+        }
+
+        this.viVoices.forEach(v => {
+          const btn = document.createElement('button');
+          const isActive = this.voiceMode === 'system_vi' && this.viVoice && this.viVoice.name === v.name;
+          btn.className = 'voice-option' + (isActive ? ' active' : '');
+          btn.textContent = this.formatVietnameseVoiceName(v);
+          btn.addEventListener('click', () => {
+            this.userSelectedMode = true;
+            this.voiceMode = 'system_vi';
+            this.viVoice = v;
+            this.renderVoiceMenu();
+            this.speak(WELCOME_GREETING, 'welcome');
+          });
+          listEl.appendChild(btn);
+        });
+
+        const onlineBtn = document.createElement('button');
+        onlineBtn.className = 'voice-option' + (this.voiceMode === 'online_vi' ? ' active' : '');
+        onlineBtn.textContent = '🌐 Giọng nữ Tiếng Việt chuẩn (Trực tuyến)';
+        onlineBtn.addEventListener('click', () => {
+          this.userSelectedMode = true;
+          this.voiceMode = 'online_vi';
+          this.renderVoiceMenu();
+          this.speak(WELCOME_GREETING, 'welcome');
+        });
+        listEl.appendChild(onlineBtn);
+
+        this.updateDiagInfo();
+        this.renderRecorderList();
+      }
+
+      renderRecorderList() {
+        const recEl = document.getElementById('voiceRecList');
+        if (!recEl) return;
+        recEl.innerHTML = '';
+
+        const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+        if (!canRecord) {
+          recEl.innerHTML = '<div style="font-size:0.8rem;color:#64748B;">Trình duyệt chưa hỗ trợ thu âm trực tiếp. Cô có thể chép file MP3 vào <b>assets/audio/</b> trên GitHub.</div>';
+          return;
+        }
+
+        RECORDABLE_CLIPS.forEach(clip => {
+          const row = document.createElement('div');
+          row.className = 'voice-rec-row';
+          const lbl = document.createElement('span');
+          lbl.textContent = clip.label;
+          row.appendChild(lbl);
+
+          const actions = document.createElement('div');
+          actions.style.display = 'flex';
+          actions.style.gap = '4px';
+
+          const recBtn = document.createElement('button');
+          const isRec = this.recordingKey === clip.key;
+          recBtn.className = 'rec-mini-btn' + (isRec ? ' recording' : '');
+          recBtn.textContent = isRec ? '⏹️ Dừng' : '🔴 Thu';
+          recBtn.addEventListener('click', () => this.toggleRecord(clip.key));
+          actions.appendChild(recBtn);
+
+          if (this.recordedClips[clip.key]) {
+            const playBtn = document.createElement('button');
+            playBtn.className = 'rec-mini-btn play';
+            playBtn.textContent = '▶️';
+            playBtn.addEventListener('click', () => this.playDataUrl(this.recordedClips[clip.key]));
+            actions.appendChild(playBtn);
+
+            const dlBtn = document.createElement('button');
+            dlBtn.className = 'rec-mini-btn play';
+            dlBtn.style.background = '#0284C7';
+            dlBtn.textContent = '⬇️';
+            dlBtn.title = `Tải file ${clip.key}.webm để đưa lên GitHub`;
+            dlBtn.addEventListener('click', () => {
+              const a = document.createElement('a');
+              a.href = this.recordedClips[clip.key];
+              a.download = `${clip.key}.webm`;
+              a.click();
+            });
+            actions.appendChild(dlBtn);
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'rec-mini-btn del';
+            delBtn.textContent = '✕';
+            delBtn.addEventListener('click', () => {
+              delete this.recordedClips[clip.key];
+              this.saveRecordedClips();
+              this.renderRecorderList();
+            });
+            actions.appendChild(delBtn);
+          }
+
+          row.appendChild(actions);
+          recEl.appendChild(row);
+        });
+      }
+
+      async toggleRecord(key) {
+        if (this.recordingKey === key && this.activeRecorder) {
+          try { this.activeRecorder.stop(); } catch (e) {}
+          return;
+        }
+        if (this.activeRecorder) {
+          try { this.activeRecorder.stop(); } catch (e) {}
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const chunks = [];
+          const recorder = new MediaRecorder(stream);
+          this.activeRecorder = recorder;
+          this.recordingKey = key;
+          this.renderRecorderList();
+          recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          recorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              if (typeof reader.result === 'string') {
+                this.recordedClips[key] = reader.result;
+                this.saveRecordedClips();
+              }
+              this.activeRecorder = null;
+              this.recordingKey = null;
+              this.renderRecorderList();
+            };
+            reader.readAsDataURL(blob);
+          };
+          recorder.start();
+        } catch (err) {
+          this.activeRecorder = null;
+          this.recordingKey = null;
+          this.renderRecorderList();
+        }
+      }
+
+      playDataUrl(dataUrl, onEnd = null) {
+        this.stopSpeech();
+        const token = ++this.speechToken;
+        this.isSpeaking = true;
+        let finished = false;
+        const done = () => {
+          if (finished || token !== this.speechToken) return;
+          finished = true;
+          this.isSpeaking = false;
+          this.clearActiveTimers();
+          if (onEnd) this.addTimer(onEnd, 350);
+        };
+        if (!this.ttsPlayer) { done(); return; }
+        this.ttsPlayer.onended = done;
+        this.ttsPlayer.onerror = done;
+        this.ttsPlayer.src = dataUrl;
+        this.ttsPlayer.volume = 1.0;
+        this.ttsPlayer.play().catch(done);
+        this.addTimer(done, 7500);
+      }
+
+      speak(text, clipKey = null, onEnd = null) {
+        this.stopSpeech();
+        const token = ++this.speechToken;
+        let finished = false;
+
+        const finishOnce = (delayMs = 380) => {
+          if (finished || token !== this.speechToken) return;
+          finished = true;
+          this.isSpeaking = false;
+          this.clearActiveTimers();
+          if (onEnd) {
+            this.addTimer(() => { if (token === this.speechToken) onEnd(); }, delayMs);
+          }
+        };
+
+        if (!this.voiceEnabled || !text) {
+          finishOnce(onEnd ? 900 : 0);
+          return;
+        }
+
+        this.isSpeaking = true;
+
+        if (clipKey && this.recordedClips[clipKey]) {
+          this.playUrlWithUnlockedPlayer(this.recordedClips[clipKey], 1.0, token, () => {
+            this.updateDiagInfo('Giọng cô giáo tự thu âm');
+            finishOnce(380);
+          }, () => this.speakVietnamese(text, token, () => finishOnce(380)));
+          return;
+        }
+
+        if (clipKey && this.localAudioFiles[clipKey]) {
+          const fileUrl = this.localAudioFiles[clipKey];
+          this.playUrlWithUnlockedPlayer(fileUrl, 1.0, token, () => {
+            this.updateDiagInfo(`File âm thanh GitHub (${fileUrl})`);
+            finishOnce(380);
+          }, () => this.speakVietnamese(text, token, () => finishOnce(380)));
+          return;
+        }
+
+        this.speakVietnamese(text, token, () => finishOnce(380));
+      }
+
+      playUrlWithUnlockedPlayer(url, rate, token, onDone, onFail) {
+        if (!this.ttsPlayer) { onFail(); return; }
+        let started = false;
+        let settled = false;
+        const safeDone = () => { if (!settled && token === this.speechToken) { settled = true; onDone(); } };
+        const safeFail = () => { if (!settled && token === this.speechToken) { settled = true; onFail(); } };
+
+        this.ttsPlayer.onplaying = () => {
+          if (token !== this.speechToken) return;
+          started = true;
+          this.playerUnlocked = true;
+          try { if (rate && rate !== 1.0) this.ttsPlayer.playbackRate = rate; } catch (e) {}
+        };
+        this.ttsPlayer.onended = safeDone;
+        this.ttsPlayer.onerror = safeFail;
+        this.ttsPlayer.removeAttribute('crossorigin');
+        this.ttsPlayer.referrerPolicy = 'no-referrer';
+        this.ttsPlayer.muted = false;
+        this.ttsPlayer.volume = 1.0;
+        this.ttsPlayer.src = url;
+
+        this.addTimer(() => { if (!started && !settled && token === this.speechToken) safeFail(); }, 3000);
+        this.addTimer(() => { if (!settled && token === this.speechToken) safeDone(); }, 10500);
+
+        const p = this.ttsPlayer.play();
+        if (p && typeof p.catch === 'function') p.catch(() => safeFail());
+      }
+
+      splitTextForTTS(text, maxLen = 150) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        if (clean.length <= maxLen) return [clean];
+        const chunks = [];
+        const parts = clean.split(/(?<=[.!?,;:])\s+/);
+        let cur = '';
+        parts.forEach(part => {
+          if ((cur + ' ' + part).trim().length <= maxLen) cur = (cur + ' ' + part).trim();
+          else {
+            if (cur) chunks.push(cur);
+            cur = part;
+          }
+        });
+        if (cur) chunks.push(cur);
+        return chunks;
+      }
+
+      speakVietnamese(text, token, onDone) {
+        this.setVoiceAlert('');
+        if (!this.viVoice && 'speechSynthesis' in window) this.refreshSystemVoices();
+        if (this.voiceMode === 'system_vi' && this.viVoice && this.isStrictVietnameseVoice(this.viVoice)) {
+          this.speakSystemVietnamese(text, token, onDone);
+          return;
+        }
+        this.speakOnlineVietnamese(text, token, onDone);
+      }
+
+      speakOnlineVietnamese(text, token, onDone) {
+        const chunks = this.splitTextForTTS(text, 150);
+        if (!chunks.length) { onDone(); return; }
+        const playIdx = (i) => {
+          if (token !== this.speechToken) return;
+          if (i >= chunks.length) { onDone(); return; }
+          this.playOnlineChunk(chunks[i], token, () => playIdx(i + 1), 0);
+        };
+        playIdx(0);
+      }
+
+      playOnlineChunk(chunkText, token, onChunkDone, epIdx = 0) {
+        if (token !== this.speechToken) return;
+        const q = encodeURIComponent(chunkText);
+        const endpoints = [
+          { label: 'Giọng nữ Tiếng Việt (Kênh 1)', url: `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&ttsspeed=0.90&client=tw-ob&q=${q}`, rate: 1.0 },
+          { label: 'Giọng nữ Tiếng Việt (Kênh 2)', url: `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=vi&ttsspeed=0.90&client=gtx&q=${q}`, rate: 1.0 },
+          { label: 'Giọng nữ Tiếng Việt (Kênh 3)', url: `https://translate.google.com.vn/translate_tts?ie=UTF-8&tl=vi&ttsspeed=0.90&client=tw-ob&q=${q}`, rate: 1.0 },
+          { label: 'Giọng nữ Tiếng Việt (Kênh 4)', url: `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=dict-chrome-ex&q=${q}`, rate: 0.92 },
+          { label: 'Giọng nữ Tiếng Việt (Kênh 5)', url: `https://code.responsivevoice.org/getvoice.php?t=${q}&tl=vi&sv=g1&vn=&pitch=0.52&rate=0.46&vol=1&gender=female`, rate: 1.0 }
+        ];
+
+        if (epIdx >= endpoints.length) {
+          this.updateDiagInfo('Cần bật giọng Việt trên trình duyệt hoặc thêm MP3');
+          this.setVoiceAlert('⚠️ Mạng đang chặn kênh đọc trực tuyến. Cô hãy mở bằng Microsoft Edge (có sẵn giọng nữ miền Nam Cô Hoài My) hoặc bấm Thu âm bên dưới nha!');
+          if (this.viVoice && this.isStrictVietnameseVoice(this.viVoice)) {
+            this.speakSystemVietnamese(chunkText, token, onChunkDone, true);
+          } else {
+            onChunkDone();
+          }
+          return;
+        }
+
+        const ep = endpoints[epIdx];
+        this.playUrlWithUnlockedPlayer(ep.url, ep.rate, token, () => {
+          this.setVoiceAlert('');
+          this.updateDiagInfo(ep.label);
+          onChunkDone();
+        }, () => {
+          if (token === this.speechToken) this.playOnlineChunk(chunkText, token, onChunkDone, epIdx + 1);
+        });
+      }
+
+      speakSystemVietnamese(text, token, onDone, stopOnFail = false) {
+        if (token !== this.speechToken) return;
+        if (!('speechSynthesis' in window) || !this.viVoice || !this.isStrictVietnameseVoice(this.viVoice)) {
+          if (!stopOnFail) this.speakOnlineVietnamese(text, token, onDone);
+          else onDone();
+          return;
+        }
+
+        const runSpeak = () => {
+          if (token !== this.speechToken) return;
+          try {
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = (this.viVoice && this.viVoice.lang) ? this.viVoice.lang : 'vi-VN';
+            u.voice = this.viVoice;
+            u.rate = 0.89;
+            u.pitch = 1.04;
+            u.volume = 1.0;
+            this.currentUtterance = u;
+
+            let started = false;
+            let ended = false;
+            const finish = () => {
+              if (ended || token !== this.speechToken) return;
+              ended = true;
+              this.currentUtterance = null;
+              if (this.keepAliveTimer) { clearInterval(this.keepAliveTimer); this.keepAliveTimer = null; }
+              onDone();
+            };
+
+            u.onstart = () => {
+              started = true;
+              this.setVoiceAlert('');
+              this.updateDiagInfo(this.formatVietnameseVoiceName(this.viVoice));
+              if (this.keepAliveTimer) clearInterval(this.keepAliveTimer);
+              this.keepAliveTimer = setInterval(() => {
+                if (token !== this.speechToken || ended) { clearInterval(this.keepAliveTimer); this.keepAliveTimer = null; return; }
+                try { if (window.speechSynthesis.speaking) window.speechSynthesis.resume(); } catch (e) {}
+              }, 3500);
+            };
+            u.onend = finish;
+            u.onerror = () => {
+              if (ended || token !== this.speechToken) return;
+              if (!stopOnFail) {
+                ended = true;
+                this.currentUtterance = null;
+                this.speakOnlineVietnamese(text, token, onDone);
+              } else finish();
+            };
+
+            if (!stopOnFail) {
+              this.addTimer(() => {
+                if (!started && !ended && token === this.speechToken) {
+                  ended = true;
+                  this.currentUtterance = null;
+                  try { window.speechSynthesis.cancel(); } catch (e) {}
+                  this.speakOnlineVietnamese(text, token, onDone);
+                }
+              }, 2400);
+            }
+
+            this.addTimer(finish, Math.max(5200, Math.min(12000, text.length * 175)));
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            window.speechSynthesis.speak(u);
+          } catch (e) {
+            if (!stopOnFail) this.speakOnlineVietnamese(text, token, onDone);
+            else onDone();
+          }
+        };
+
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            this.addTimer(runSpeak, 110);
+          } else runSpeak();
+        } catch (e) { runSpeak(); }
+      }
+
+      stopSpeech() {
+        this.speechToken++;
+        this.isSpeaking = false;
+        this.clearActiveTimers();
+        if (this.ttsPlayer) {
+          this.ttsPlayer.onplaying = null;
+          this.ttsPlayer.onended = null;
+          this.ttsPlayer.onerror = null;
+          this.ttsPlayer.pause();
+        }
+        if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      playTone(freq, duration, type = 'sine', gainVal = 0.16, delay = 0) {
+        if (!this.voiceEnabled) return;
+        if (!this.ctx) this.unlock();
+        if (!this.ctx) return;
+        const trigger = () => {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        };
+        if (this.ctx.state === 'suspended') this.ctx.resume().then(trigger).catch(() => {});
+        else trigger();
+      }
+
+      playTing() {
+        this.playTone(880, 0.2, 'triangle', 0.24, 0);
+        this.playTone(1318, 0.28, 'sine', 0.22, 0.08);
+      }
+
+      playRollSound() {
+        this.playTone(360, 0.11, 'sine', 0.17, 0);
+        this.playTone(490, 0.12, 'sine', 0.19, 0.09);
+        this.playTone(650, 0.14, 'sine', 0.21, 0.18);
+        this.playTone(880, 0.22, 'triangle', 0.23, 0.27);
+      }
+
+      playCorrect() {
+        this.playTone(523.25, 0.16, 'triangle', 0.22, 0);
+        this.playTone(659.25, 0.16, 'triangle', 0.22, 0.11);
+        this.playTone(783.99, 0.18, 'triangle', 0.24, 0.22);
+        this.playTone(1046.5, 0.34, 'sine', 0.26, 0.34);
+      }
+
+      playWrong() {
+        this.playTone(320, 0.16, 'sine', 0.13, 0);
+        this.playTone(270, 0.2, 'sine', 0.11, 0.12);
+      }
+
+      playVictory() {
+        const notes = [523, 659, 784, 1046, 784, 1046];
+        notes.forEach((n, idx) => this.playTone(n, 0.22, 'triangle', 0.22, idx * 0.14));
+      }
+
+      startMusic() {
+        if (this.bgTimer || !this.musicEnabled) return;
+        const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 659.25, 523.25];
+        this.bgTimer = setInterval(() => {
+          if (!this.musicEnabled || !this.ctx || this.ctx.state !== 'running') return;
+          const vol = this.isSpeaking ? 0.008 : 0.036;
+          const freq = melody[this.bgStep % melody.length];
+          this.bgStep++;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0005, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.42);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }, 620);
+      }
+
+      stopMusic() {
+        if (this.bgTimer) { clearInterval(this.bgTimer); this.bgTimer = null; }
+      }
+    }
+
+    const audioMgr = new AudioManager();
+
+    /* ==========================================================================
+       MODULE 4: THỐNG KÊ SỐ LƯỢT VÀO LÀM & ĐÁNH GIÁ (GÓC CỦA CÔ)
+       ========================================================================== */
+    const STATS_KEY = 'bv_hinh_tron_vuong_stats_v3';
+    const MAJOR_NAMES = {
+      circle: 'Trò chơi Hình tròn',
+      square: 'Trò chơi Hình vuông',
+      mix: 'Ôn tập Hình tròn – Hình vuông'
+    };
+    const BRANCH_NAMES = {
+      1: 'Bé tinh mắt',
+      2: 'Bé khéo tay',
+      3: 'Bé họa sĩ tài ba'
+    };
+
+    function loadStats() {
+      const def = {
+        totalVisits: 0,
+        completedSessions: 0,
+        totalCorrect: 0,
+        totalWrong: 0,
+        byMajor: { circle: 0, square: 0, mix: 0 },
+        teacherRating: '',
+        history: []
+      };
+      try {
+        const raw = localStorage.getItem(STATS_KEY);
+        if (!raw) return def;
+        const p = JSON.parse(raw);
+        return { ...def, ...p, byMajor: { ...def.byMajor, ...(p.byMajor || {}) }, history: Array.isArray(p.history) ? p.history : [] };
+      } catch (e) { return def; }
+    }
+
+    let appStats = loadStats();
+    function saveStats() {
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(appStats)); } catch (e) {}
+    }
+
+    function recordVisit(major) {
+      appStats.totalVisits++;
+      if (appStats.byMajor[major] !== undefined) appStats.byMajor[major]++;
+      saveStats();
+    }
+
+    function recordAnswer(isCorrect) {
+      if (isCorrect) appStats.totalCorrect++;
+      else appStats.totalWrong++;
+      saveStats();
+    }
+
+    function recordSessionComplete(major, branch) {
+      appStats.completedSessions++;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} • ${now.getDate()}/${now.getMonth() + 1}`;
+      appStats.history.unshift({
+        majorName: MAJOR_NAMES[major] || major,
+        branchName: BRANCH_NAMES[branch] || `Nhánh ${branch}`,
+        time: timeStr
+      });
+      if (appStats.history.length > 10) appStats.history.pop();
+      saveStats();
+    }
+
+    function renderTeacherStats() {
+      document.getElementById('statTotalVisits').textContent = appStats.totalVisits;
+      document.getElementById('statCompleted').textContent = appStats.completedSessions;
+      document.getElementById('statCorrect').textContent = appStats.totalCorrect;
+      document.getElementById('statMajorCircle').textContent = appStats.byMajor.circle;
+      document.getElementById('statMajorSquare').textContent = appStats.byMajor.square;
+      document.getElementById('statMajorMix').textContent = appStats.byMajor.mix;
+
+      const totalAttempts = appStats.totalCorrect + appStats.totalWrong;
+      const evalTitle = document.getElementById('evalLevelTitle');
+      const evalDesc = document.getElementById('evalLevelDesc');
+
+      if (totalAttempts === 0) {
+        evalTitle.textContent = '🌱 Bé chưa bắt đầu lượt chơi nào';
+        evalDesc.textContent = 'Hãy cho bé trải nghiệm các nhánh trò chơi để hệ thống tự động thống kê và gợi ý đánh giá nhé!';
+      } else {
+        const acc = Math.round((appStats.totalCorrect / totalAttempts) * 100);
+        if (acc >= 85) {
+          evalTitle.textContent = `🏆 Xuất sắc (${acc}% chính xác)`;
+          evalDesc.textContent = 'Bé nhận biết và phân biệt rất vững Hình tròn (lăn được) và Hình vuông (có 4 cạnh, 4 góc không lăn được)!';
+        } else if (acc >= 65) {
+          evalTitle.textContent = `🌟 Đạt yêu cầu tốt (${acc}% chính xác)`;
+          evalDesc.textContent = 'Bé đã nhận biết được hai hình cơ bản. Cô có thể cho bé luyện thêm phần Ôn tập phân biệt để phản xạ nhanh hơn.';
+        } else {
+          evalTitle.textContent = `💛 Đang làm quen (${acc}% chính xác)`;
+          evalDesc.textContent = 'Bé đang làm quen với hình tròn và hình vuông. Cô nhẹ nhàng đọc lại yêu cầu và kết hợp khối gỗ thật trên lớp nhé!';
+        }
+      }
+
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.rate === appStats.teacherRating);
+      });
+
+      const histEl = document.getElementById('historyList');
+      if (!appStats.history.length) {
+        histEl.innerHTML = '<div style="font-size:0.83rem;color:#64748B;font-weight:700;">Chưa có lượt hoàn thành nào.</div>';
+      } else {
+        histEl.innerHTML = appStats.history.map(h => `
+          <div class="history-item">
+            <span>✅ ${h.majorName} – ${h.branchName}</span>
+            <span style="color:#64748B;font-size:0.78rem;">${h.time}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ==========================================================================
+       MODULE 5: SINH 90 CÂU HỎI (03 TRÒ CHƠI LỚN x 03 NHÁNH x 10 CÂU)
+       ========================================================================== */
+    const state = {
+      screen: 'welcome',
+      major: 'circle',
+      branch: 1,
+      qIndex: 0,
+      questions: [],
+      locked: false,
+      selectedPaintColor: PAINT_PALETTE[0],
+      currentPrompt: '',
+      currentClipKey: null
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickDistinctColors(count) {
+      return shuffle(SHAPE_COLORS).slice(0, count);
+    }
+
+    function buildBalancedSides(count = 10) {
+      const half = Math.floor(count / 2);
+      const base = [];
+      for (let i = 0; i < count; i++) base.push(i < half);
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const cand = shuffle(base);
+        let ok = true;
+        for (let i = 2; i < cand.length; i++) {
+          if (cand[i] === cand[i - 1] && cand[i] === cand[i - 2]) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) return cand;
+      }
+      return shuffle(base);
+    }
+
+    function shuffleMixPaintScenes(list) {
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const cand = shuffle(list);
+        let hasAdjacentSame = false;
+        for (let i = 1; i < cand.length; i++) {
+          if (cand[i].scene === cand[i - 1].scene) {
+            hasAdjacentSame = true;
+            break;
+          }
+        }
+        if (!hasAdjacentSame) return cand;
+      }
+      return shuffle(list);
+    }
+
+    function buildQuestions(major, branch) {
+      const qs = [];
+      const cObjs = shuffle(CIRCLE_OBJECTS);
+      const sObjs = shuffle(SQUARE_OBJECTS);
+      const sides = buildBalancedSides(10);
+      const orderPair = (circleOpt, squareOpt, idx) =>
+        sides[idx] ? [circleOpt, squareOpt] : [squareOpt, circleOpt];
+
+      /* ===== NHÁNH 1: BÉ TINH MẮT ===== */
+      if (branch === 1) {
+        const mixTargets = buildBalancedSides(10).map(v => (v ? 'circle' : 'square'));
+        const isObjFlags = buildBalancedSides(10);
+        for (let i = 0; i < 10; i++) {
+          const target = major === 'mix' ? mixTargets[i] : major;
+          const isObj = isObjFlags[i];
+          const cols = pickDistinctColors(2);
+          const opts = orderPair(
+            { shape: 'circle', isObj, item: cObjs[i % cObjs.length], color: cols[0] },
+            { shape: 'square', isObj, item: sObjs[i % sObjs.length], color: cols[1] },
+            i
+          );
+
+          let prompt = '';
+          let praiseText = '';
+          let praiseClip = null;
+
+          if (target === 'circle') {
+            prompt = isObj
+              ? 'Các con hãy tìm và chạm vào đồ vật có dạng HÌNH TRÒN nhé!'
+              : 'Các con hãy tìm và chạm vào HÌNH TRÒN nhé!';
+            praiseText = isObj
+              ? 'Hoan hô! Con đã chọn đúng đồ vật có dạng hình tròn!'
+              : 'Hoan hô! Con chọn đúng hình tròn rồi! Hình tròn lăn được!';
+            praiseClip = isObj ? 'correct_circle_obj' : 'correct_circle';
+          } else {
+            prompt = isObj
+              ? 'Các con hãy tìm và chạm vào đồ vật có dạng HÌNH VUÔNG nhé!'
+              : 'Các con hãy tìm và chạm vào HÌNH VUÔNG nhé!';
+            praiseText = isObj
+              ? 'Hoan hô! Con đã chọn đúng đồ vật có dạng hình vuông!'
+              : 'Giỏi quá! Đây là hình vuông, hình vuông có cạnh góc không lăn được!';
+            praiseClip = isObj ? 'correct_square_obj' : 'correct_square';
+          }
+
+          qs.push({
+            type: 'tap',
+            targetShape: target,
+            options: opts,
+            prompt,
+            clipKey: isObj ? null : (target === 'circle' ? 'tap_circle' : 'tap_square'),
+            praiseText,
+            praiseClip
+          });
+        }
+        return shuffle(qs);
+      }
+
+      /* ===== NHÁNH 2: BÉ KHÉO TAY ===== */
+      if (branch === 2) {
+        const isObjFlags = buildBalancedSides(10);
+        const houseSides = buildBalancedSides(10);
+        for (let i = 0; i < 10; i++) {
+          const cols = pickDistinctColors(2);
+          const circleColor = cols[0];
+          const squareColor = cols[1];
+          const isObj = (major === 'mix' && isObjFlags[i]);
+          const opts = orderPair(
+            { shape: 'circle', isObj, item: cObjs[i % cObjs.length], color: circleColor },
+            { shape: 'square', isObj, item: sObjs[i % sObjs.length], color: squareColor },
+            i
+          );
+
+          if (major === 'circle') {
+            qs.push({
+              type: 'drag_ramp',
+              targetShape: 'circle',
+              circleColor,
+              options: opts,
+              prompt: 'Bé hãy kéo bạn HÌNH TRÒN lên đường đua nhé!',
+              clipKey: 'drag_circle',
+              praiseText: 'Hoan hô! Hình tròn lăn được!',
+              praiseClip: 'correct_circle'
+            });
+          } else if (major === 'square') {
+            qs.push({
+              type: 'drag_house',
+              targetShape: 'square',
+              squareColor,
+              options: opts,
+              prompt: 'Bé hãy kéo bạn HÌNH VUÔNG đặt vào đúng ô cửa hình vuông nhé!',
+              clipKey: 'drag_square',
+              praiseText: 'Hoan hô! Bé giỏi quá! Hình vuông có cạnh góc, không lăn được!',
+              praiseClip: 'correct_square'
+            });
+          } else {
+            qs.push({
+              type: 'drag_both',
+              isObj,
+              swapHouses: houseSides[i],
+              circleColor,
+              squareColor,
+              options: opts,
+              prompt: isObj
+                ? 'Bé hãy kéo các bạn đồ vật có dạng hình tròn và hình vuông về đúng nhà nhé!'
+                : 'Bé hãy kéo bạn hình tròn về nhà hình tròn và bạn hình vuông về nhà hình vuông nhé!',
+              clipKey: isObj ? 'drag_both_obj' : 'drag_both',
+              praiseText: isObj
+                ? 'Hoan hô! Các con đã đưa các bạn đồ vật có dạng hình tròn và hình vuông về đúng nhà!'
+                : 'Hoan hô! Các con đã đưa các bạn hình tròn và hình vuông về đúng nhà!',
+              praiseClip: isObj ? 'correct_both_obj' : 'correct_both_shape'
+            });
+          }
+        }
+        return shuffle(qs);
+      }
+
+      /* ===== NHÁNH 3: BÉ HỌA SĨ TÀI BA ===== */
+      if (major === 'mix') {
+        const shuffledScenes = shuffleMixPaintScenes(MIX_PAINT_SCENES);
+        shuffledScenes.forEach(sc => {
+          qs.push({
+            type: 'paint_scene',
+            scene: sc.scene,
+            targetShape: sc.target,
+            prompt: `Các con hãy chọn màu và chạm vào ${sc.partName} để tô màu thật đẹp nhé!`,
+            clipKey: null,
+            praiseText: sc.target === 'circle'
+              ? 'Hoan hô! Bé tô màu Hình tròn đẹp quá!'
+              : 'Hoan hô! Bé tô màu Hình vuông đẹp quá!',
+            praiseClip: sc.target === 'circle' ? 'correct_circle' : 'correct_square'
+          });
+        });
+        return qs;
+      }
+
+      const paintObjFlags = buildBalancedSides(10);
+      for (let i = 0; i < 10; i++) {
+        const isObj = paintObjFlags[i];
+        const opts = orderPair(
+          { shape: 'circle', isObj, item: cObjs[i % cObjs.length] },
+          { shape: 'square', isObj, item: sObjs[i % sObjs.length] },
+          i
+        );
+        let prompt = '';
+        if (major === 'circle') {
+          prompt = isObj
+            ? 'Các con hãy chọn màu và chạm vào đồ vật có dạng hình tròn để tô màu thật đẹp nhé!'
+            : 'Các con hãy chọn màu và chạm vào hình tròn để tô màu thật đẹp nhé!';
+        } else {
+          prompt = isObj
+            ? 'Các con hãy chọn màu và chạm vào đồ vật có dạng hình vuông để tô màu thật đẹp nhé!'
+            : 'Các con hãy chọn màu và chạm vào hình vuông để tô màu thật đẹp nhé!';
+        }
+        qs.push({
+          type: 'paint_pair',
+          targetShape: major,
+          isObj,
+          options: opts,
+          prompt,
+          clipKey: null,
+          praiseText: major === 'circle'
+            ? (isObj ? 'Hoan hô! Con đã tô màu đồ vật có dạng hình tròn thật đẹp!' : 'Hoan hô! Bé tô màu Hình tròn đẹp quá!')
+            : (isObj ? 'Hoan hô! Con đã tô màu đồ vật có dạng hình vuông thật đẹp!' : 'Hoan hô! Bé tô màu Hình vuông đẹp quá!'),
+          praiseClip: major === 'circle' ? 'correct_circle' : 'correct_square'
+        });
+      }
+      return shuffle(qs);
+    }
+
+    /* ==========================================================================
+       MODULE 6: ĐIỀU HƯỚNG MÀN HÌNH & HIỆU ỨNG SAO BAY / PHÁO HOA
+       ========================================================================== */
+    const screens = {
+      welcome: document.getElementById('screenWelcome'),
+      home: document.getElementById('screenHome'),
+      branches: document.getElementById('screenBranches'),
+      game: document.getElementById('screenGame'),
+      complete: document.getElementById('screenComplete')
+    };
+
+    function showScreen(name) {
+      state.screen = name;
+      Object.keys(screens).forEach(k => screens[k].classList.toggle('hidden', k !== name));
+      document.getElementById('btnHome').classList.toggle('hidden', name === 'welcome' || name === 'home');
+      document.getElementById('btnBack').classList.toggle('hidden', name === 'welcome' || name === 'home' || name === 'complete');
+      document.getElementById('btnReplay').classList.toggle('hidden', name !== 'game');
+      if (name !== 'complete') stopFireworks();
+    }
+
+    function spawnFloatingStars(x, y) {
+      const emojis = ['⭐', '🌟', '✨', '🎉'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-star';
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 65 + Math.random() * 55;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 30}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    function updateProgressBar() {
+      document.getElementById('qCounter').textContent = `Câu ${state.qIndex + 1}/10`;
+      const track = document.getElementById('starsTrack');
+      track.innerHTML = '';
+      for (let i = 0; i < 10; i++) track.innerHTML += renderStarSVG(i < state.qIndex);
+    }
+
+    function openMajor(major) {
+      state.major = major;
+      const badge = document.getElementById('branchMajorBadge');
+      badge.className = `branch-badge ${major}`;
+      badge.textContent = MAJOR_NAMES[major].toUpperCase();
+
+      const d1 = document.getElementById('branchDesc1');
+      const d2 = document.getElementById('branchDesc2');
+      const d3 = document.getElementById('branchDesc3');
+
+      if (major === 'circle') {
+        d1.textContent = 'Chạm chọn đúng Hình tròn đặt cạnh Hình vuông';
+        d2.textContent = 'Kéo bạn Hình tròn lên đường đua để lăn xuống dốc';
+        d3.textContent = 'Chọn màu rực rỡ và chạm tô màu cho Hình tròn';
+        audioMgr.speak('Bây giờ, chúng mình cùng khám phá bạn HÌNH TRÒN nha!', 'intro_circle');
+      } else if (major === 'square') {
+        d1.textContent = 'Chạm chọn đúng Hình vuông đặt cạnh Hình tròn';
+        d2.textContent = 'Kéo bạn Hình vuông đặt khớp vào ô cửa hình vuông';
+        d3.textContent = 'Chọn màu rực rỡ và chạm tô màu cho Hình vuông';
+        audioMgr.speak('Bây giờ, chúng mình cùng khám phá bạn HÌNH VUÔNG nha!', 'intro_square');
+      } else {
+        d1.textContent = 'Nghe và chạm chọn Hình tròn hoặc Hình vuông luân phiên';
+        d2.textContent = 'Xếp đủ bạn Hình tròn và Hình vuông về đúng 2 ngôi nhà';
+        d3.textContent = 'Tô màu chi tiết Hình tròn và Hình vuông trong tranh ghép';
+        audioMgr.speak('Bây giờ, chúng mình cùng thi tài phân biệt HÌNH TRÒN và HÌNH VUÔNG nha!', 'intro_mix');
+      }
+
+      showScreen('branches');
+    }
+
+    function startBranch(branchNum) {
+      state.branch = branchNum;
+      state.qIndex = 0;
+      state.locked = false;
+      state.selectedPaintColor = PAINT_PALETTE[0];
+      state.questions = buildQuestions(state.major, branchNum);
+      recordVisit(state.major);
+      showScreen('game');
+      renderCurrentQuestion();
+    }
+
+    function handleQuestionSuccess(q, soundKind, cx, cy) {
+      state.locked = true;
+      recordAnswer(true);
+      spawnFloatingStars(cx, cy);
+
+      if (soundKind === 'circle') audioMgr.playRollSound();
+      else audioMgr.playCorrect();
+
+      setTimeout(() => {
+        audioMgr.speak(q.praiseText, q.praiseClip, () => {
+          state.qIndex++;
+          if (state.qIndex >= 10) finishBranch();
+          else renderCurrentQuestion();
+        });
+      }, 420);
+    }
+
+    function handleQuestionWrong(customMsg = null) {
+      recordAnswer(false);
+      audioMgr.playWrong();
+      audioMgr.speak(customMsg || 'Ồ, chưa đúng rồi! Bé nhìn kỹ lại và chọn lại nha!', 'wrong');
+    }
+
+    function finishBranch() {
+      recordSessionComplete(state.major, state.branch);
+      showScreen('complete');
+      document.getElementById('completeSub').textContent = `Bé đã hoàn thành 10/10 câu (${MAJOR_NAMES[state.major]} – ${BRANCH_NAMES[state.branch]})!`;
+      const starsEl = document.getElementById('completeStars');
+      starsEl.innerHTML = '';
+      for (let i = 0; i < 10; i++) starsEl.innerHTML += renderStarSVG(true);
+
+      audioMgr.playVictory();
+      setTimeout(() => {
+        audioMgr.speak('Chúc mừng bé! Con đã hoàn thành trò chơi rồi!', 'complete');
+      }, 450);
+      startFireworks();
+    }
+
+    /* ==========================================================================
+       MODULE 7: HIỂN THỊ 3 NHÁNH GAMEPLAY
+       ========================================================================== */
+    function renderCurrentQuestion() {
+      state.locked = false;
+      updateProgressBar();
+      const q = state.questions[state.qIndex];
+      const stage = document.getElementById('gameStage');
+      const banner = document.getElementById('promptBanner');
+
+      state.currentPrompt = q.prompt;
+      state.currentClipKey = q.clipKey;
+      banner.textContent = q.prompt;
+      stage.innerHTML = '';
+
+      if (q.type === 'tap') renderTapStage(q, stage);
+      else if (q.type === 'drag_ramp') renderDragRampStage(q, stage);
+      else if (q.type === 'drag_house') renderDragSingleHouseStage(q, stage);
+      else if (q.type === 'drag_both') renderDragBothHousesStage(q, stage);
+      else if (q.type === 'paint_pair') renderPaintPairStage(q, stage);
+      else if (q.type === 'paint_scene') renderPaintSceneStage(q, stage);
+
+      audioMgr.speak(q.prompt, q.clipKey);
+    }
+
+    function renderTapStage(q, stage) {
+      const grid = document.createElement('div');
+      grid.className = 'tap-grid';
+
+      q.options.forEach(opt => {
+        const card = document.createElement('button');
+        card.className = 'item-card';
+        card.innerHTML = opt.isObj
+          ? renderObjectSVG(opt.item.id, opt.color)
+          : renderBasicShapeSVG(opt.shape, opt.color);
+
+        card.addEventListener('click', () => {
+          if (state.locked) return;
+          const rect = card.getBoundingClientRect();
+          if (opt.shape === q.targetShape) {
+            card.classList.add(opt.shape === 'circle' ? 'correct-circle' : 'correct-square');
+            handleQuestionSuccess(q, opt.shape, rect.left + rect.width / 2, rect.top + rect.height / 2);
+          } else {
+            card.classList.remove('wrong-anim');
+            void card.offsetWidth;
+            card.classList.add('wrong-anim');
+            handleQuestionWrong();
+          }
+        });
+        grid.appendChild(card);
+      });
+
+      stage.appendChild(grid);
+    }
+
+    function renderDragRampStage(q, stage) {
+      const layout = document.createElement('div');
+      layout.className = 'drag-layout';
+
+      const targetsRow = document.createElement('div');
+      targetsRow.className = 'targets-row';
+
+      const rampZone = document.createElement('div');
+      rampZone.className = 'ramp-zone';
+      rampZone.innerHTML = renderCircleRampSVG();
+      targetsRow.appendChild(rampZone);
+
+      const itemsRow = document.createElement('div');
+      itemsRow.className = 'drag-items-row';
+
+      q.options.forEach(opt => {
+        const slot = document.createElement('div');
+        slot.className = 'draggable-slot';
+        const itemEl = document.createElement('div');
+        itemEl.className = 'draggable-item';
+        itemEl.innerHTML = renderBasicShapeSVG(opt.shape, opt.color);
+        slot.appendChild(itemEl);
+        itemsRow.appendChild(slot);
+
+        attachDragLogic(itemEl, [rampZone], (matchedZone) => {
+          if (!matchedZone) return;
+          if (opt.shape === 'circle') {
+            itemEl.classList.add('placed');
+            rampZone.classList.add('glow-success');
+            const roller = document.createElement('div');
+            roller.className = 'rolling-ball-on-ramp';
+            roller.innerHTML = renderMascotCircle(opt.color);
+            rampZone.appendChild(roller);
+            const zr = rampZone.getBoundingClientRect();
+            handleQuestionSuccess(q, 'circle', zr.left + zr.width / 2, zr.top + zr.height / 2);
+          } else {
+            handleQuestionWrong('Ồ, chưa đúng rồi! Bé hãy kéo bạn Hình tròn lên đường đua nha!');
+          }
+        });
+      });
+
+      layout.appendChild(targetsRow);
+      layout.appendChild(itemsRow);
+      stage.appendChild(layout);
+    }
+
+    function renderDragSingleHouseStage(q, stage) {
+      const layout = document.createElement('div');
+      layout.className = 'drag-layout';
+
+      const targetsRow = document.createElement('div');
+      targetsRow.className = 'targets-row';
+
+      const houseZone = document.createElement('div');
+      houseZone.className = 'house-zone';
+      houseZone.innerHTML = renderHouseFrameSVG('square', q.squareColor);
+      targetsRow.appendChild(houseZone);
+
+      const itemsRow = document.createElement('div');
+      itemsRow.className = 'drag-items-row';
+
+      q.options.forEach(opt => {
+        const slot = document.createElement('div');
+        slot.className = 'draggable-slot';
+        const itemEl = document.createElement('div');
+        itemEl.className = 'draggable-item';
+        itemEl.innerHTML = renderBasicShapeSVG(opt.shape, opt.color);
+        slot.appendChild(itemEl);
+        itemsRow.appendChild(slot);
+
+        attachDragLogic(itemEl, [houseZone], (matchedZone) => {
+          if (!matchedZone) return;
+          if (opt.shape === 'square') {
+            itemEl.classList.add('placed');
+            houseZone.classList.add('glow-success');
+            const preview = document.createElement('div');
+            preview.className = 'placed-preview';
+            preview.innerHTML = renderBasicShapeSVG('square', opt.color);
+            houseZone.appendChild(preview);
+            const zr = houseZone.getBoundingClientRect();
+            handleQuestionSuccess(q, 'square', zr.left + zr.width / 2, zr.top + zr.height / 2);
+          } else {
+            handleQuestionWrong('Ồ, chưa đúng rồi! Bé hãy kéo bạn Hình vuông đặt vào ô cửa hình vuông nha!');
+          }
+        });
+      });
+
+      layout.appendChild(targetsRow);
+      layout.appendChild(itemsRow);
+      stage.appendChild(layout);
+    }
+
+    function renderDragBothHousesStage(q, stage) {
+      const layout = document.createElement('div');
+      layout.className = 'drag-layout';
+
+      const targetsRow = document.createElement('div');
+      targetsRow.className = 'targets-row';
+
+      const circleHouse = document.createElement('div');
+      circleHouse.className = 'house-zone';
+      circleHouse.dataset.accept = 'circle';
+      circleHouse.innerHTML = renderHouseFrameSVG('circle', q.circleColor);
+
+      const squareHouse = document.createElement('div');
+      squareHouse.className = 'house-zone';
+      squareHouse.dataset.accept = 'square';
+      squareHouse.innerHTML = renderHouseFrameSVG('square', q.squareColor);
+
+      if (q.swapHouses) {
+        targetsRow.appendChild(squareHouse);
+        targetsRow.appendChild(circleHouse);
+      } else {
+        targetsRow.appendChild(circleHouse);
+        targetsRow.appendChild(squareHouse);
+      }
+
+      const itemsRow = document.createElement('div');
+      itemsRow.className = 'drag-items-row';
+
+      let placedCount = 0;
+
+      q.options.forEach(opt => {
+        const slot = document.createElement('div');
+        slot.className = 'draggable-slot';
+        const itemEl = document.createElement('div');
+        itemEl.className = 'draggable-item';
+        itemEl.innerHTML = opt.isObj
+          ? renderObjectSVG(opt.item.id, opt.color)
+          : renderBasicShapeSVG(opt.shape, opt.color);
+        slot.appendChild(itemEl);
+        itemsRow.appendChild(slot);
+
+        attachDragLogic(itemEl, [circleHouse, squareHouse], (matchedZone) => {
+          if (!matchedZone) return;
+          if (matchedZone.dataset.accept === opt.shape) {
+            itemEl.classList.add('placed');
+            matchedZone.classList.add('glow-success');
+            const preview = document.createElement('div');
+            preview.className = 'placed-preview';
+            preview.innerHTML = opt.isObj
+              ? renderObjectSVG(opt.item.id, opt.color)
+              : renderBasicShapeSVG(opt.shape, opt.color);
+            matchedZone.appendChild(preview);
+
+            placedCount++;
+            const zr = matchedZone.getBoundingClientRect();
+            if (placedCount >= 2) {
+              handleQuestionSuccess(q, 'circle', zr.left + zr.width / 2, zr.top + zr.height / 2);
+            } else {
+              audioMgr.playTing();
+              spawnFloatingStars(zr.left + zr.width / 2, zr.top + zr.height / 2);
+            }
+          } else {
+            handleQuestionWrong('Ồ, nhầm nhà rồi! Bé kéo Hình tròn về nhà tròn, Hình vuông về nhà vuông nha!');
+          }
+        });
+      });
+
+      layout.appendChild(targetsRow);
+      layout.appendChild(itemsRow);
+      stage.appendChild(layout);
+    }
+
+    function renderPaintPairStage(q, stage) {
+      const layout = document.createElement('div');
+      layout.className = 'paint-layout';
+
+      const pairGrid = document.createElement('div');
+      pairGrid.className = 'paint-pair-grid';
+
+      q.options.forEach(opt => {
+        const card = document.createElement('button');
+        card.className = 'paint-canvas-card';
+        card.innerHTML = opt.isObj
+          ? renderObjectSVG(opt.item.id, state.selectedPaintColor, true)
+          : renderBasicShapeSVG(opt.shape, state.selectedPaintColor, true);
+
+        card.addEventListener('click', () => {
+          if (state.locked) return;
+          const rect = card.getBoundingClientRect();
+          if (opt.shape === q.targetShape) {
+            card.innerHTML = opt.isObj
+              ? renderObjectSVG(opt.item.id, state.selectedPaintColor, false, true)
+              : renderBasicShapeSVG(opt.shape, state.selectedPaintColor, false);
+            card.classList.add('painted-win');
+            handleQuestionSuccess(q, opt.shape, rect.left + rect.width / 2, rect.top + rect.height / 2);
+          } else {
+            card.classList.remove('wrong-anim');
+            void card.offsetWidth;
+            card.classList.add('wrong-anim');
+            handleQuestionWrong(q.targetShape === 'circle'
+              ? 'Ồ, chưa đúng rồi! Bé tìm hình có đường cong tròn để tô màu nha!'
+              : 'Ồ, chưa đúng rồi! Bé tìm hình có bốn góc vuông để tô màu nha!');
+          }
+        });
+        pairGrid.appendChild(card);
+      });
+
+      layout.appendChild(pairGrid);
+      layout.appendChild(buildPaintPotsRow());
+      stage.appendChild(layout);
+    }
+
+    function renderPaintSceneStage(q, stage) {
+      const layout = document.createElement('div');
+      layout.className = 'paint-layout';
+
+      const box = document.createElement('div');
+      box.className = 'scene-paint-box';
+
+      const renderScene = (paintedPart = null) => {
+        box.innerHTML = renderMixPaintSceneSVG(q.scene, paintedPart, state.selectedPaintColor.main);
+        if (paintedPart) return;
+        box.querySelectorAll('.paint-part').forEach(partEl => {
+          partEl.addEventListener('click', () => {
+            if (state.locked) return;
+            const partType = partEl.dataset.part;
+            const br = box.getBoundingClientRect();
+            if (partType === q.targetShape) {
+              renderScene(partType);
+              box.style.outlineColor = '#FFD600';
+              box.style.outlineStyle = 'solid';
+              handleQuestionSuccess(q, partType, br.left + br.width / 2, br.top + br.height / 2);
+            } else {
+              box.classList.remove('wrong-anim');
+              void box.offsetWidth;
+              box.classList.add('wrong-anim');
+              handleQuestionWrong();
+            }
+          });
+        });
+      };
+
+      renderScene(null);
+      layout.appendChild(box);
+      layout.appendChild(buildPaintPotsRow());
+      stage.appendChild(layout);
+    }
+
+    function buildPaintPotsRow() {
+      const row = document.createElement('div');
+      row.className = 'paint-pots-row';
+      PAINT_PALETTE.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'paint-pot-btn' + (state.selectedPaintColor.key === c.key ? ' selected' : '');
+        btn.innerHTML = renderPaintPotSVG(c);
+        btn.title = `Chọn màu ${c.label}`;
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          state.selectedPaintColor = c;
+          audioMgr.playTing();
+          row.querySelectorAll('.paint-pot-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+        row.appendChild(btn);
+      });
+      return row;
+    }
+
+    function attachDragLogic(itemEl, targetZones, onDropResult) {
+      let dragging = false;
+      let startX = 0, startY = 0;
+
+      const findHitZone = () => {
+        const ir = itemEl.getBoundingClientRect();
+        const cx = ir.left + ir.width / 2;
+        const cy = ir.top + ir.height / 2;
+        for (const z of targetZones) {
+          const zr = z.getBoundingClientRect();
+          if (cx >= zr.left - 34 && cx <= zr.right + 34 && cy >= zr.top - 34 && cy <= zr.bottom + 34) {
+            return z;
+          }
+        }
+        return null;
+      };
+
+      itemEl.addEventListener('pointerdown', (e) => {
+        if (state.locked || itemEl.classList.contains('placed')) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        itemEl.classList.add('dragging');
+        itemEl.setPointerCapture(e.pointerId);
+      });
+
+      itemEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        itemEl.style.transform = `translate(${dx}px, ${dy}px) scale(1.12)`;
+        const hit = findHitZone();
+        targetZones.forEach(z => z.classList.toggle('highlight', z === hit));
+      });
+
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        itemEl.classList.remove('dragging');
+        const hit = findHitZone();
+        targetZones.forEach(z => z.classList.remove('highlight'));
+        try { itemEl.releasePointerCapture(e.pointerId); } catch (err) {}
+        itemEl.style.transform = '';
+        onDropResult(hit);
+      };
+
+      itemEl.addEventListener('pointerup', endDrag);
+      itemEl.addEventListener('pointercancel', endDrag);
+    }
+
+    /* ==========================================================================
+       MODULE 8: PHÁO HOA CHÚC MỪNG HOÀN THÀNH 10/10
+       ========================================================================== */
+    const fwCanvas = document.getElementById('fireworksCanvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    let fwAnimId = null;
+    let fwParticles = [];
+
+    function resizeFireworks() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+
+    function startFireworks() {
+      resizeFireworks();
+      fwCanvas.classList.remove('hidden');
+      fwParticles = [];
+      let tick = 0;
+
+      const loop = () => {
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        if (tick % 24 === 0) {
+          const cx = fwCanvas.width * (0.18 + Math.random() * 0.64);
+          const cy = fwCanvas.height * (0.15 + Math.random() * 0.4);
+          const colors = ['#EF4444', '#FFD600', '#2563EB', '#F59E0B', '#22C55E'];
+          for (let i = 0; i < 28; i++) {
+            const ang = (Math.PI * 2 * i) / 28;
+            const spd = 2.2 + Math.random() * 4.5;
+            fwParticles.push({
+              x: cx, y: cy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              color: colors[i % colors.length],
+              life: 1
+            });
+          }
+        }
+        tick++;
+        fwParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.life -= 0.018;
+          if (p.life > 0) {
+            fwCtx.globalAlpha = p.life;
+            fwCtx.fillStyle = p.color;
+            fwCtx.beginPath();
+            fwCtx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+            fwCtx.fill();
+          }
+        });
+        fwParticles = fwParticles.filter(p => p.life > 0);
+        fwCtx.globalAlpha = 1;
+        fwAnimId = requestAnimationFrame(loop);
+      };
+      fwAnimId = requestAnimationFrame(loop);
+    }
+
+    function stopFireworks() {
+      if (fwAnimId) { cancelAnimationFrame(fwAnimId); fwAnimId = null; }
+      fwCanvas.classList.add('hidden');
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+    }
+
+    /* ==========================================================================
+       MODULE 9: KHỞI TẠO GIAO DIỆN & SỰ KIỆN TƯƠNG TÁC
+       ========================================================================== */
+    window.addEventListener('resize', resizeFireworks);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('welcomeMascotCircle').innerHTML = renderMascotCircle(SHAPE_COLORS[0]);
+      document.getElementById('welcomeMascotSquare').innerHTML = renderMascotSquare(SHAPE_COLORS[2]);
+
+      document.getElementById('homeIconCircle').innerHTML = renderMascotCircle(SHAPE_COLORS[0]);
+      document.getElementById('homeIconSquare').innerHTML = renderMascotSquare(SHAPE_COLORS[2]);
+      document.getElementById('homeIconMix').innerHTML = `
+        <svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="52" r="32" fill="#EF4444" stroke="#1E293B" stroke-width="4.5"/>
+          <circle cx="34" cy="48" r="4" fill="#1E293B"/><circle cx="50" cy="48" r="4" fill="#1E293B"/>
+          <path d="M34 60 Q42 68 50 60" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="74" y="20" width="60" height="60" rx="0" fill="#2563EB" stroke="#1E293B" stroke-width="4.5"/>
+          <circle cx="94" cy="46" r="4" fill="#1E293B"/><circle cx="114" cy="46" r="4" fill="#1E293B"/>
+          <path d="M94 58 Q104 66 114 58" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      `;
+
+      renderBranchIcons();
+
+      const autoResumeAudio = () => {
+        if (audioMgr.ctx && audioMgr.ctx.state === 'suspended') {
+          audioMgr.ctx.resume().catch(() => {});
+        }
+      };
+      document.addEventListener('pointerdown', autoResumeAudio, { passive: true });
+
+      document.getElementById('btnStartApp').addEventListener('click', () => {
+        audioMgr.unlock(true);
+        audioMgr.playTing();
+        showScreen('home');
+        audioMgr.speak(WELCOME_GREETING, 'welcome');
+      });
+
+      document.querySelectorAll('.major-card').forEach(card => {
+        card.addEventListener('click', () => {
+          audioMgr.unlock(true);
+          audioMgr.playTing();
+          openMajor(card.dataset.major);
+        });
+      });
+
+      document.querySelectorAll('.branch-card').forEach(card => {
+        card.addEventListener('click', () => {
+          audioMgr.unlock(true);
+          audioMgr.playTing();
+          startBranch(Number(card.dataset.branch));
+        });
+      });
+
+      document.getElementById('btnHome').addEventListener('click', () => {
+        audioMgr.stopSpeech();
+        showScreen('home');
+      });
+
+      document.getElementById('btnBack').addEventListener('click', () => {
+        audioMgr.stopSpeech();
+        if (state.screen === 'game') showScreen('branches');
+        else showScreen('home');
+      });
+
+      document.getElementById('btnReplay').addEventListener('click', () => {
+        audioMgr.unlock(true);
+        if (state.currentPrompt) audioMgr.speak(state.currentPrompt, state.currentClipKey);
+      });
+
+      document.getElementById('promptBanner').addEventListener('click', () => {
+        audioMgr.unlock(true);
+        if (state.currentPrompt) audioMgr.speak(state.currentPrompt, state.currentClipKey);
+      });
+
+      document.getElementById('btnPlayAgain').addEventListener('click', () => {
+        audioMgr.unlock(true);
+        startBranch(state.branch);
+      });
+
+      document.getElementById('btnGoHome').addEventListener('click', () => {
+        audioMgr.stopSpeech();
+        showScreen('home');
+      });
+
+      const btnVoiceToggle = document.getElementById('btnVoiceToggle');
+      btnVoiceToggle.addEventListener('click', () => {
+        audioMgr.unlock();
+        audioMgr.voiceEnabled = !audioMgr.voiceEnabled;
+        btnVoiceToggle.classList.toggle('is-off', !audioMgr.voiceEnabled);
+        document.getElementById('voiceIcon').textContent = audioMgr.voiceEnabled ? '🗣️' : '🔇';
+        if (!audioMgr.voiceEnabled) audioMgr.stopSpeech();
+      });
+
+      const btnMusicToggle = document.getElementById('btnMusicToggle');
+      btnMusicToggle.addEventListener('click', () => {
+        audioMgr.unlock();
+        audioMgr.musicEnabled = !audioMgr.musicEnabled;
+        btnMusicToggle.classList.toggle('is-off', !audioMgr.musicEnabled);
+        document.getElementById('musicIcon').textContent = audioMgr.musicEnabled ? '🎵' : '🔕';
+        if (audioMgr.musicEnabled) audioMgr.startMusic();
+        else audioMgr.stopMusic();
+      });
+
+      const modalOverlay = document.getElementById('teacherModalOverlay');
+      document.getElementById('btnTeacherCorner').addEventListener('click', () => {
+        audioMgr.unlock();
+        renderTeacherStats();
+        audioMgr.renderVoiceMenu();
+        modalOverlay.classList.remove('hidden');
+      });
+
+      document.getElementById('btnCloseTeacherModal').addEventListener('click', () => {
+        modalOverlay.classList.add('hidden');
+      });
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) modalOverlay.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appStats.teacherRating = btn.dataset.rate;
+          saveStats();
+          renderTeacherStats();
+          audioMgr.playTing();
+        });
+      });
+
+      document.getElementById('btnResetStats').addEventListener('click', () => {
+        appStats = {
+          totalVisits: 0,
+          completedSessions: 0,
+          totalCorrect: 0,
+          totalWrong: 0,
+          byMajor: { circle: 0, square: 0, mix: 0 },
+          teacherRating: '',
+          history: []
+        };
+        saveStats();
+        renderTeacherStats();
+      });
+
+      document.getElementById('btnTestVoice').addEventListener('click', () => {
+        audioMgr.unlock(true);
+        audioMgr.speak(WELCOME_GREETING, 'welcome');
+      });
+
+      document.getElementById('btnTestSfx').addEventListener('click', () => {
+        audioMgr.unlock();
+        audioMgr.playCorrect();
+      });
+    });
+  </script>
+</body>
+</html>
